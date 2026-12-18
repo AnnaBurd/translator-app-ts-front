@@ -360,7 +360,7 @@ export default function Restore() {
                     {...register("email")}
                     className={`w-full rounded-lg border-slate-200 p-4 pe-12 text-sm shadow-sm transition-colors duration-300 focus-within:outline-1 ${
                       errors.email
-                        ? "text-rose-600 focus-within:outline-rose-400"
+                        ? "text-danger focus-within:outline-rose-400"
                         : "text-slate-700 focus-within:outline-slate-400"
                     }`}
                     placeholder="Enter email"
@@ -373,7 +373,7 @@ export default function Restore() {
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       className={`h-4 w-4 ${
-                        errors.email ? "text-rose-400" : "text-slate-400"
+                        errors.email ? "text-danger" : "text-slate-500"
                       }`}
                       fill="none"
                       viewBox="0 0 24 24"
@@ -390,7 +390,7 @@ export default function Restore() {
                 </div>
                 {errors.email && (
                   <motion.p
-                    className="px-4 py-1 text-xs text-rose-600"
+                    className="px-4 py-1 text-xs text-danger"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
@@ -414,7 +414,7 @@ export default function Restore() {
                     // type={passwordVisible ? "text" : "password"}
                     className={`w-full rounded-lg border-slate-200 p-4 pe-12 text-sm shadow-sm transition-colors duration-300 focus-within:outline-1 ${
                       errors.email
-                        ? "text-rose-600 focus-within:outline-rose-400"
+                        ? "text-danger focus-within:outline-rose-400"
                         : "text-slate-700 focus-within:outline-slate-400"
                     }`}
                     placeholder="Enter activation code"
@@ -430,7 +430,7 @@ export default function Restore() {
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
                         className={`h-4 w-4 ${
-                          errors.email ? "text-rose-400" : "text-slate-400"
+                          errors.email ? "text-danger" : "text-slate-500"
                         }`}
                         fill="none"
                         viewBox="0 0 24 24"
@@ -455,7 +455,7 @@ export default function Restore() {
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
                         className={`h-4 w-4 ${
-                          errors.email ? "text-rose-400" : "text-slate-400"
+                          errors.email ? "text-danger" : "text-slate-500"
                         }`}
                         fill="none"
                         viewBox="0 0 24 24"
@@ -479,7 +479,7 @@ export default function Restore() {
                 </div>
                 {errors.email && (
                   <motion.p
-                    className="px-4 py-1 text-xs text-rose-600"
+                    className="px-4 py-1 text-xs text-danger"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
@@ -503,7 +503,7 @@ export default function Restore() {
                       // type={passwordVisible ? "text" : "password"}
                       className={`w-full rounded-lg border-slate-200 p-4 pe-12 text-sm shadow-sm transition-colors duration-300 focus-within:outline-1 ${
                         errors.email
-                          ? "text-rose-600 focus-within:outline-rose-400"
+                          ? "text-danger focus-within:outline-rose-400"
                           : "text-slate-700 focus-within:outline-slate-400"
                       }`}
                       placeholder="New password"
@@ -519,7 +519,7 @@ export default function Restore() {
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
                           className={`h-4 w-4 ${
-                            errors.email ? "text-rose-400" : "text-slate-400"
+                            errors.email ? "text-danger" : "text-slate-500"
                           }`}
                           fill="none"
                           viewBox="0 0 24 24"
@@ -544,7 +544,7 @@ export default function Restore() {
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
                           className={`h-4 w-4 ${
-                            errors.email ? "text-rose-400" : "text-slate-400"
+                            errors.email ? "text-danger" : "text-slate-500"
                           }`}
                           fill="none"
                           viewBox="0 0 24 24"
@@ -568,7 +568,7 @@ export default function Restore() {
                   </div>
                   {errors.email && (
                     <motion.p
-                      className="px-4 py-1 text-xs text-rose-600"
+                      className="px-4 py-1 text-xs text-danger"
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
@@ -588,7 +588,7 @@ export default function Restore() {
                       // type={passwordVisible ? "text" : "password"}
                       className={`w-full rounded-lg border-slate-200 p-4 pe-12 text-sm shadow-sm transition-colors duration-300 focus-within:outline-1 ${
                         errors.confirmPassword
-                          ? "text-rose-600 focus-within:outline-rose-400"
+                          ? "text-danger focus-within:outline-rose-400"
                           : "text-slate-700 focus-within:outline-slate-400"
                       }`}
                       placeholder="Confirm password"
@@ -605,8 +605,8 @@ export default function Restore() {
                           xmlns="http://www.w3.org/2000/svg"
                           className={`h-4 w-4 ${
                             errors.confirmPassword
-                              ? "text-rose-400"
-                              : "text-slate-400"
+                              ? "text-danger"
+                              : "text-slate-500"
                           }`}
                           fill="none"
                           viewBox="0 0 24 24"
@@ -631,7 +631,7 @@ export default function Restore() {
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
                           className={`h-4 w-4 ${
-                            errors.email ? "text-rose-400" : "text-slate-400"
+                            errors.email ? "text-danger" : "text-slate-500"
                           }`}
                           fill="none"
                           viewBox="0 0 24 24"
@@ -655,7 +655,7 @@ export default function Restore() {
                   </div>
                   {errors.email && (
                     <motion.p
-                      className="px-4 py-1 text-xs text-rose-600"
+                      className="px-4 py-1 text-xs text-danger"
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
@@ -677,7 +677,7 @@ export default function Restore() {
                   ? true
                   : false
               }
-              className="mb-4 block w-full rounded-md border border-indigo-400 bg-indigo-400 px-12 py-3 text-sm font-medium text-white transition hover:bg-transparent hover:text-indigo-400 focus:outline-none focus:ring active:text-indigo-300 disabled:pointer-events-none disabled:border-slate-200 disabled:bg-slate-200"
+              className="button-primary mb-4 block w-full rounded-md border px-12 py-3 text-sm font-medium"
             >
               Submit
             </button>

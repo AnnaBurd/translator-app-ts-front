@@ -29,7 +29,7 @@ const IncreaseTokensLimitOption: React.FC<IncreaseTokensLimitModalProps> = ({
 
       <label
         htmlFor={option}
-        className={`flex cursor-pointer items-center justify-between rounded-lg border border-slate-100 bg-white px-4 py-3 text-${size} font-medium shadow-sm hover:border-slate-200 peer-checked:border-indigo-400 peer-checked:ring-1 peer-checked:ring-indigo-400`}
+        className={`flex cursor-pointer items-center justify-between rounded-lg border border-slate-100 bg-white px-4 py-3 text-${size} font-medium shadow-sm hover:border-slate-200 peer-checked:border-primary peer-checked:ring-1 peer-checked:ring-indigo-400`}
       >
         <div className="flex items-center gap-2">
           <svg

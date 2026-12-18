@@ -291,7 +291,7 @@ const UploadDocumentForm = ({
                       // console.log("button clicked");
                       document.getElementById("file-input")?.click();
                     }}
-                    className="inline-block shrink-0 rounded-lg border border-indigo-400 bg-indigo-400 px-6 py-2.5 text-xs font-medium text-white transition focus:outline-none focus:ring  disabled:pointer-events-none disabled:border-indigo-200 disabled:bg-indigo-200"
+                    className="button-primary inline-block shrink-0 rounded-lg border px-6 py-2.5 text-xs font-medium"
                   >
                     Select file
                   </button>
@@ -321,7 +321,7 @@ const UploadDocumentForm = ({
 
                         <label
                           htmlFor={`document-lang-${lang}`}
-                          className="flex cursor-pointer items-center justify-center gap-2 rounded-md border border-gray-100 bg-white px-3 py-2 text-slate-800 hover:border-gray-200 disabled:pointer-events-none peer-checked:border-indigo-400 peer-checked:bg-indigo-400 peer-checked:text-white"
+                          className="flex cursor-pointer items-center justify-center gap-2 rounded-md border border-gray-100 bg-white px-3 py-2 text-slate-800 hover:border-gray-200 disabled:pointer-events-none peer-checked:border-primary peer-checked:bg-primary peer-checked:text-white"
                         >
                           <svg
                             className="hidden h-4 w-4"
@@ -372,7 +372,7 @@ const UploadDocumentForm = ({
 
                         <label
                           htmlFor={`translation-lang-${lang}`}
-                          className=" flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-gray-100 bg-white px-3 py-2 text-slate-800 hover:border-gray-200 peer-checked:border-indigo-400 peer-checked:bg-indigo-400 peer-checked:text-white"
+                          className=" flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-gray-100 bg-white px-3 py-2 text-slate-800 hover:border-gray-200 peer-checked:border-primary peer-checked:bg-primary peer-checked:text-white"
                         >
                           <svg
                             className="hidden h-4 w-4"
@@ -403,7 +403,7 @@ const UploadDocumentForm = ({
                   !selectedFile ||
                   !!errors.file
                 }
-                className=" inline-block w-full shrink-0 rounded-lg border border-indigo-400 bg-indigo-400 px-12 py-2.5 text-xs font-medium text-white transition focus:outline-none focus:ring  disabled:pointer-events-none disabled:border-indigo-200 disabled:bg-indigo-200"
+                className="button-primary inline-block w-full shrink-0 rounded-lg border px-12 py-2.5 text-xs font-medium"
               >
                 <AnimatePresence mode="wait">
                   {isLoading && (

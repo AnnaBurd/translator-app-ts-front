@@ -19,7 +19,7 @@ const NewDocument = () => {
         onClick={formOpenHandler}
       >
         <div className="relative block h-full w-full cursor-pointer rounded-xl bg-white p-2">
-          <div className="flex h-full w-full flex-col items-center justify-center text-slate-400">
+          <div className="flex h-full w-full flex-col items-center justify-center text-slate-500">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               fill="none"

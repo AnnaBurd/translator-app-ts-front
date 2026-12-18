@@ -74,7 +74,7 @@ const BlockUserModal: React.FC<BlockUserModalProps> = ({
         <motion.button
           layout
           onClick={blockUserHandler}
-          className=" inline-block w-fit shrink-0 overflow-hidden rounded-lg border border-indigo-400 bg-indigo-400 px-6 py-2 text-xs font-medium text-white transition focus:outline-none  focus:ring disabled:pointer-events-none disabled:border-indigo-200 disabled:bg-indigo-200"
+          className="button-primary inline-block w-fit shrink-0 overflow-hidden rounded-lg border px-6 py-2 text-xs font-medium"
         >
           <AnimatePresence mode="wait">
             {!isFetching && !errorBlockingUser && (
@@ -121,7 +121,7 @@ const BlockUserModal: React.FC<BlockUserModalProps> = ({
         {!isFetching && !errorBlockingUser && (
           <motion.button
             onClick={closeModalHandler}
-            className=" inline-block w-fit shrink-0 rounded-lg border border-slate-400 bg-slate-400 px-6 py-2 text-xs font-medium text-white transition focus:outline-none focus:ring  disabled:pointer-events-none disabled:border-slate-200 disabled:bg-slate-200"
+            className="button-secondary inline-block w-fit shrink-0 rounded-lg border px-6 py-2 text-xs font-medium"
           >
             Cancel
           </motion.button>

@@ -52,7 +52,7 @@ const SidePanel: React.FC<SidePanelProps> = ({
         <p className="whitespace-no-wrap -mb-.5 text-center text-2xl font-bold tracking-tight text-slate-700">
           {firstName} {lastName}
         </p>
-        <span className="mb-8 text-xs font-light tracking-wide text-[--color-primary]">
+        <span className="mb-8 text-xs font-light tracking-wide text-muted">
           {email}
         </span>
         <div className="mb-3 h-24 w-24">
@@ -64,7 +64,7 @@ const SidePanel: React.FC<SidePanelProps> = ({
         </div>
         <label
           htmlFor="photo-upload"
-          className="inline-block cursor-pointer rounded-md border border-indigo-400 bg-indigo-400 px-3 py-1.5 text-xs font-normal text-white transition hover:bg-transparent hover:text-indigo-400 focus:outline-none focus:ring active:text-indigo-300 disabled:pointer-events-none disabled:border-slate-200 disabled:bg-slate-200"
+          className="button-primary inline-block cursor-pointer rounded-md border px-3 py-1.5 text-xs font-normal"
         >
           <input
             id="photo-upload"

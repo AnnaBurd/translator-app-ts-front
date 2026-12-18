@@ -309,7 +309,7 @@ const Profile = () => {
                 transition={{ duration: 0.2 }}
               >
                 {!selectedTab && (
-                  <span className="block w-full p-6 text-center text-sm text-slate-400">
+                  <span className="block w-full p-6 text-center text-sm text-slate-500">
                     No tab selected
                   </span>
                 )}
@@ -351,14 +351,14 @@ const Profile = () => {
                 (key: string) =>
                   (errors[key as InputValidationField] as FieldError)?.message
               )}
-              className=" mr-2 inline-block w-fit shrink-0 overflow-hidden rounded-lg border border-indigo-400 bg-indigo-400 px-6 py-2.5 text-xs font-medium text-white transition focus:outline-none  focus:ring disabled:pointer-events-none disabled:border-indigo-200 disabled:bg-indigo-200 "
+              className="button-primary mr-2 inline-block w-fit shrink-0 overflow-hidden rounded-lg border px-6 py-2.5 text-xs font-medium"
             >
               Submit changes
             </button>
 
             <button
               type="button"
-              className=" inline-block w-fit shrink-0 rounded-lg border border-slate-400 bg-slate-400 px-6 py-2.5 text-xs font-medium text-white transition focus:outline-none focus:ring  disabled:pointer-events-none disabled:border-slate-200 disabled:bg-slate-200"
+              className="button-secondary inline-block w-fit shrink-0 rounded-lg border px-6 py-2.5 text-xs font-medium"
               onClick={onCancel}
             >
               Cancel

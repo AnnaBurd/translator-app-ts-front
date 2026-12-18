@@ -131,7 +131,7 @@ const IncreaseTokensLimitModal: React.FC<IncreaseTokensLimitModalProps> = ({
           <button
             type="submit"
             disabled={inputErrors?.planOption?.message ? true : false}
-            className=" mt-2 inline-block w-full shrink-0 rounded-lg border border-indigo-400 bg-indigo-400 px-12 py-2.5 text-xs font-medium text-white transition focus:outline-none  focus:ring disabled:pointer-events-none disabled:border-indigo-200 disabled:bg-indigo-200"
+            className="button-primary mt-2 inline-block w-full shrink-0 rounded-lg border px-12 py-2.5 text-xs font-medium"
           >
             <AnimatePresence mode="wait">
               {isFetching && (

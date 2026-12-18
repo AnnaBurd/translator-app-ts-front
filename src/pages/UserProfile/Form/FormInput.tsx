@@ -41,7 +41,7 @@ const FormInput: React.FC<FormInputProps> = ({
       />
 
       <p
-        className={`absolute -bottom-[1rem] left-0 whitespace-nowrap p-0 text-xs text-rose-600 ${
+        className={`absolute -bottom-[1rem] left-0 whitespace-nowrap p-0 text-xs text-danger ${
           errorMessage ? "opacity-100" : "opacity-0"
         } transition-opacity duration-700`}
       >

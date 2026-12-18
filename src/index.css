@@ -13,26 +13,16 @@
   }
 }
 
-/* If the user prefers dark mode, 
-we of course apply color-scheme: dark, as usual
-But not now, because it is not ready yet.  */
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: light !important;
-  }
-}
-
 :root {
   --color-primary: #a1aed9;
-  --color-secondary: #eff6ff;
-  --color-dark: #718398;
-  --color-light: #deeeff;
-  --color-white: #ffffff;
-  --color-accent: rgb(236, 99, 87);
+  --color-secondary: theme(colors.canvas);
+  --color-dark: theme(colors.muted);
+  --color-light: theme(colors.primary.soft);
+  --color-white: theme(colors.surface);
+  --color-accent: theme(colors.danger.DEFAULT);
 
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
-
-  color-scheme: light dark;
+  color-scheme: light;
+  color: theme(colors.ink);
   background-color: var(--color-secondary);
 
   font-synthesis: none;
@@ -75,4 +65,30 @@ html::-webkit-scrollbar-thumb {
 /* Handle on hover */
 html::-webkit-scrollbar-thumb:hover {
   background: var(--color-dark);
+}
+
+@layer base {
+  :where(button, a, input, textarea, [tabindex]):focus-visible {
+    outline: 2px solid theme(colors.primary.DEFAULT);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .button-primary {
+    @apply border-primary bg-primary font-medium text-white transition-colors
+      enabled:hover:border-primary-hover enabled:hover:bg-primary-hover
+      disabled:cursor-not-allowed disabled:border-line disabled:bg-slate-100 disabled:text-muted;
+  }
+
+  .button-secondary {
+    @apply border-field bg-surface text-ink transition-colors
+      enabled:hover:bg-slate-100 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-muted;
+  }
+
+  .field-control {
+    @apply rounded-md border border-field bg-surface text-ink shadow-sm
+      placeholder:text-muted disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-muted
+      focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary;
+  }
 }

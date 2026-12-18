@@ -114,7 +114,7 @@ const Form = () => {
             <label
               htmlFor="firstName"
               className={`block text-sm font-medium transition-colors duration-300 ${
-                errors.firstName ? "text-rose-600" : "text-slate-700"
+                errors.firstName ? "text-danger" : "text-slate-700"
               }`}
             >
               First Name
@@ -124,13 +124,13 @@ const Form = () => {
               id="firstName"
               className={` mt-1 h-10 w-full rounded-md border-slate-200 bg-white p-2 text-sm  shadow-sm transition-colors duration-300 focus-within:outline-1 ${
                 errors.firstName
-                  ? "text-rose-600 focus-within:outline-rose-400"
+                  ? "text-danger focus-within:outline-rose-400"
                   : "text-slate-700 focus-within:outline-slate-400"
               }`}
               autoComplete="given-name"
               aria-invalid={errors.firstName ? "true" : "false"}
             />
-            <p className="absolute -bottom-[1.1rem] left-0 p-0 text-xs text-rose-600">
+            <p className="absolute -bottom-[1.1rem] left-0 p-0 text-xs text-danger">
               {errors.firstName?.message}
             </p>
           </div>
@@ -139,7 +139,7 @@ const Form = () => {
             <label
               htmlFor="lastName"
               className={`block text-sm font-medium transition-colors duration-300  ${
-                errors.lastName ? "text-rose-600" : "text-slate-700"
+                errors.lastName ? "text-danger" : "text-slate-700"
               }`}
             >
               Last Name
@@ -149,13 +149,13 @@ const Form = () => {
               id="lastName"
               className={` mt-1 h-10 w-full rounded-md border-slate-200 bg-white p-2 text-sm  shadow-sm transition-colors duration-300 focus-within:outline-1 ${
                 errors.lastName
-                  ? "text-rose-600 focus-within:outline-rose-400"
+                  ? "text-danger focus-within:outline-rose-400"
                   : "text-slate-700 focus-within:outline-slate-400"
               }`}
               autoComplete="family-name"
               aria-invalid={errors.lastName ? "true" : "false"}
             />
-            <p className="absolute -bottom-[1.1rem] left-0 p-0 text-xs text-rose-600">
+            <p className="absolute -bottom-[1.1rem] left-0 p-0 text-xs text-danger">
               {errors.lastName?.message}
             </p>
           </div>
@@ -164,7 +164,7 @@ const Form = () => {
             <label
               htmlFor="email"
               className={`block text-sm font-medium  transition-colors duration-300 ${
-                errors.email ? "text-rose-600" : "text-slate-700"
+                errors.email ? "text-danger" : "text-slate-700"
               }`}
             >
               Email address
@@ -174,7 +174,7 @@ const Form = () => {
               id="email"
               className={` mt-1 h-10 w-full rounded-md border-slate-200 bg-white p-2 text-sm  shadow-sm transition-colors duration-300 focus-within:outline-1  ${
                 errors.email
-                  ? "text-rose-600 focus-within:outline-rose-400"
+                  ? "text-danger focus-within:outline-rose-400"
                   : "text-slate-700 focus-within:outline-slate-400"
               }`}
               autoComplete="email"
@@ -182,7 +182,7 @@ const Form = () => {
             />
             {errors.email && (
               <motion.p
-                className="absolute -bottom-[1.1rem] left-0 p-0 text-xs text-rose-600"
+                className="absolute -bottom-[1.1rem] left-0 p-0 text-xs text-danger"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
@@ -195,7 +195,7 @@ const Form = () => {
             <label
               htmlFor="password"
               className={`block text-sm font-medium  transition-colors duration-300 ${
-                errors.password ? "text-rose-600" : "text-slate-700"
+                errors.password ? "text-danger" : "text-slate-700"
               }`}
             >
               New password
@@ -205,7 +205,7 @@ const Form = () => {
               id="password"
               className={` mt-1 h-10 w-full rounded-md border-slate-200 bg-white p-2 text-sm  shadow-sm transition-colors duration-300 focus-within:outline-1 ${
                 errors.password
-                  ? "text-rose-600 focus-within:outline-rose-400"
+                  ? "text-danger focus-within:outline-rose-400"
                   : "text-slate-700 focus-within:outline-slate-400"
               }`}
               type="password"
@@ -214,7 +214,7 @@ const Form = () => {
             />
             {errors.password && (
               <motion.p
-                className="absolute -bottom-[1.1rem] left-0 p-0 text-xs text-rose-600"
+                className="absolute -bottom-[1.1rem] left-0 p-0 text-xs text-danger"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
@@ -266,7 +266,7 @@ const Form = () => {
                   key="signin-link-onerror"
                   className="mt-4 text-sm leading-4 text-slate-500 sm:mt-0"
                 >
-                  <span className="text-rose-400 opacity-80">
+                  <span className="text-danger opacity-80">
                     Ups! Could not signup with these credentials.
                   </span>{" "}
                   <br></br>Do you want to{" "}

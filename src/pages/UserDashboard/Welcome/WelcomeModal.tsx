@@ -73,7 +73,7 @@ const WelcomeModal: React.FC<WelcomeModalProps> = () => {
           <motion.button
             layout="preserve-aspect"
             type="submit"
-            className=" inline-block w-fit shrink-0 rounded-lg border border-indigo-400 bg-indigo-400 px-6 py-2 text-xs font-medium text-white transition focus:outline-none focus:ring  disabled:pointer-events-none disabled:border-indigo-200 disabled:bg-indigo-200"
+            className="button-primary inline-block w-fit shrink-0 rounded-lg border px-6 py-2 text-xs font-medium"
           >
             <AnimatePresence mode="wait">
               <motion.span

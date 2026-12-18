@@ -22,24 +22,24 @@ const Button: React.FC<ButtonProps> = ({
       btnStyles += ` hover:bg-emerald-50 hover:text-emerald-500 active:bg-emerald-50 ${
         isActive ? "bg-emerald-50 text-emerald-500" : "text-slate-600"
       }`;
-      spanStyles += ` group-hover:bg-emerald-300 group-hover:text-white ${
-        isActive ? "bg-emerald-300 text-white" : "bg-slate-300"
+      spanStyles += ` group-hover:bg-success group-hover:text-white ${
+        isActive ? "bg-success text-white" : "bg-slate-300"
       }`;
       break;
     case "red":
       btnStyles += ` hover:bg-rose-50 hover:text-rose-500 active:bg-rose-50 ${
         isActive ? "bg-rose-50 text-rose-500" : "text-slate-600"
       }`;
-      spanStyles += ` group-hover:bg-rose-300 group-hover:text-white ${
-        isActive ? "bg-rose-300 text-white" : "bg-slate-300"
+      spanStyles += ` group-hover:bg-danger group-hover:text-white ${
+        isActive ? "bg-danger text-white" : "bg-slate-300"
       }`;
       break;
     default:
       btnStyles += ` hover:bg-slate-200 hover:text-slate-500 active:bg-slate-50 ${
         isActive ? "bg-slate-200 text-slate-500" : "text-slate-600"
       }`;
-      spanStyles += ` group-hover:bg-slate-400 group-hover:text-white ${
-        isActive ? "bg-slate-400 text-white" : "bg-slate-300"
+      spanStyles += ` group-hover:bg-muted group-hover:text-white ${
+        isActive ? "bg-muted text-white" : "bg-slate-300"
       }`;
   }
 

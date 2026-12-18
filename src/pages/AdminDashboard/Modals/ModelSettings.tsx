@@ -307,7 +307,7 @@ const ModelSettingsModal: React.FC<ModelSettingsModalProps> = ({
                   step={1000}
                   placeholder="unlimited"
                   className={`${selectClassName} ${
-                    budgetError ? "text-rose-600" : ""
+                    budgetError ? "text-danger" : ""
                   }`}
                   value={budget}
                   disabled={isSaving}
@@ -319,7 +319,7 @@ const ModelSettingsModal: React.FC<ModelSettingsModalProps> = ({
                 />
               </label>
               {budgetError && (
-                <p className="mt-1 text-xs text-rose-600">{budgetError}</p>
+                <p className="mt-1 text-xs text-danger">{budgetError}</p>
               )}
             </div>
 

@@ -27,7 +27,7 @@ const Input: React.FC<InputProps> = ({ id, label, onChange, ...options }) => {
         id={id}
         {...options}
         onChange={handleInputChange}
-        className="mt-1 h-10 w-full rounded-md border-slate-200 bg-white p-2 text-sm text-slate-700 shadow-sm"
+        className="field-control mt-1 h-10 w-full px-3 text-sm"
       />
     </>
   );
