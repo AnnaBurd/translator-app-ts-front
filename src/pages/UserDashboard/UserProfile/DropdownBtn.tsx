@@ -18,7 +18,7 @@ const DropdownBtn: React.FC<DropdownBtnProps> = ({ isOpen, props }) => {
       viewBox="0 0 24 24"
       strokeWidth={strokeWidth}
       stroke="currentColor"
-      className={`hidden  text-slate-400  transition-colors group-hover:text-slate-700 sm:block w-${size} h-${size}`}
+      className={`hidden  text-slate-500  transition-colors group-hover:text-slate-700 sm:block w-${size} h-${size}`}
       initial={{ rotate: 90 }}
       animate={{ rotate: isOpen ? 270 : 90 }}
       transition={{ duration: 0.3, ease: "backInOut" }}

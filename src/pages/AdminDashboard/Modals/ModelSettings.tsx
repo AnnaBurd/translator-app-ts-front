@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Modal from "../../../components/UI/Modal";
+import Select from "../../../components/UI/Select";
 import Button from "../../../components/UI/Button";
 import DotLoader from "../../../components/Loaders/DotLoader";
 import useFetchPrivate, { ApiError } from "../../../hooks/useFetchPrivate";
 import ErrorNotification from "../../Editor/TextEditor/Notifications/ErrorNotification";
-import InfoNotification from "../../Editor/TextEditor/Notifications/InfoNotification";
 import { AppSettings, AppSettingsUpdate } from "../../../@types/settings";
 
 type ModelSettingsModalProps = {
@@ -14,9 +14,6 @@ type ModelSettingsModalProps = {
 };
 
 const SETTINGS_URL = "admin/settings";
-
-const selectClassName =
-  "mt-1 h-10 w-full rounded-md border border-slate-200 bg-white p-2 text-sm text-slate-700 shadow-sm transition-colors duration-300 focus-within:outline-1 focus-within:outline-slate-400 disabled:bg-slate-50";
 
 const getErrorMessage = (error: unknown, fallbackMessage: string) =>
   error instanceof ApiError && error.hasServerMessage
@@ -175,14 +172,10 @@ const ModelSettingsModal: React.FC<ModelSettingsModalProps> = ({
     }
   };
 
-  const closeModalHandler = () => {
-    onClose();
-
-    setTimeout(() => {
-      setError("");
-      setInfoMessage("");
-      if (settings) applySettings(settings);
-    }, 150);
+  const resetAfterClose = () => {
+    setError("");
+    setInfoMessage("");
+    if (settings) applySettings(settings);
   };
 
   const budgetLimit = settings?.monthlyTokenBudget || 0;
@@ -195,14 +188,16 @@ const ModelSettingsModal: React.FC<ModelSettingsModalProps> = ({
     <Modal
       isVisible={isVisible}
       isClosable={!isSaving}
-      onClose={closeModalHandler}
+      onClose={onClose}
+      onExitComplete={resetAfterClose}
+      panelClassName="sm:max-w-[38rem]"
       titleElement={
-        <h3 className="text-md pointer-events-none font-medium text-slate-800">
+        <h3 className="text-lg font-semibold text-ink">
           Translation model
         </h3>
       }
     >
-      <div className="min-w-fit max-w-3xl sm:w-[60vw] md:w-[40vw] xl:w-[30vw]">
+      <div className="min-w-0">
         {isLoading && (
           <p className="py-6 text-center text-sm text-slate-500">
             Loading settings
@@ -219,49 +214,28 @@ const ModelSettingsModal: React.FC<ModelSettingsModalProps> = ({
         {!isLoading && settings && (
           <form onSubmit={saveHandler} className="flex flex-col gap-4">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <label className="block text-sm font-medium text-slate-700">
-                Provider
-                <select
-                  className={selectClassName}
-                  value={provider}
-                  disabled={isSaving}
-                  onChange={(e) => changeProviderHandler(e.target.value)}
-                >
-                  {providerOptions.length === 0 && (
-                    <option value="">No providers configured</option>
-                  )}
-                  {providerOptions.map((p) => (
-                    <option key={p.id} value={p.id}>
-                      {p.label}
-                    </option>
-                  ))}
-                </select>
-              </label>
-
-              <label className="block text-sm font-medium text-slate-700">
-                Model
-                <select
-                  className={selectClassName}
-                  value={model}
-                  disabled={isSaving || modelOptions.length === 0}
-                  onChange={(e) => {
-                    setModel(e.target.value);
-                    setInfoMessage("");
-                  }}
-                >
-                  {modelOptions.length === 0 && (
-                    <option value="">No models available</option>
-                  )}
-                  {modelOptions.map((m) => (
-                    <option key={m} value={m}>
-                      {m}
-                    </option>
-                  ))}
-                </select>
-              </label>
+              <Select
+                label="Provider"
+                value={provider}
+                options={providerOptions.map(({ id, label }) => ({ value: id, label }))}
+                onChange={changeProviderHandler}
+                disabled={isSaving}
+                placeholder="No providers configured"
+              />
+              <Select
+                label="Model"
+                value={model}
+                options={modelOptions.map((name) => ({ value: name, label: name }))}
+                onChange={(value) => {
+                  setModel(value);
+                  setInfoMessage("");
+                }}
+                disabled={isSaving}
+                placeholder="No models available"
+              />
             </div>
 
-            <div className="rounded-lg border border-slate-200 p-3">
+            <div className="grid gap-3 rounded-xl border border-line bg-slate-50 p-3 sm:p-4">
               <div className="flex flex-wrap items-baseline justify-between gap-2 text-sm text-slate-700">
                 <span className="font-medium">
                   Monthly budget
@@ -285,48 +259,53 @@ const ModelSettingsModal: React.FC<ModelSettingsModalProps> = ({
                   aria-valuenow={Math.round(budgetUsedPercent)}
                   aria-valuemin={0}
                   aria-valuemax={100}
-                  className="mt-2 block w-full rounded-full bg-slate-200"
+                  className="block w-full rounded-full bg-slate-200"
                 >
                   <span
                     className={`block h-2 rounded-full ${
                       budgetUsedPercent >= 90
-                        ? "bg-rose-400"
-                        : "bg-[--color-dark]"
+                        ? "bg-danger"
+                        : "bg-primary"
                     }`}
                     style={{ width: `${budgetUsedPercent}%` }}
                   ></span>
                 </span>
               )}
 
-              <label className="mt-3 block text-xs font-medium text-slate-700">
-                Monthly token budget (empty or 0 for unlimited)
+              <label className="block space-y-1 text-sm font-medium text-ink">
+                <span>Monthly token budget</span>
                 <input
                   type="number"
                   inputMode="numeric"
                   min={0}
-                  step={1000}
+                  step={1}
                   placeholder="unlimited"
-                  className={`${selectClassName} ${
-                    budgetError ? "text-rose-600" : ""
-                  }`}
+                  className="field-control block h-10 w-full px-3 text-sm aria-[invalid=true]:border-danger"
                   value={budget}
                   disabled={isSaving}
-                  aria-invalid={budgetError ? "true" : "false"}
+                  aria-invalid={!!budgetError}
+                  aria-describedby={budgetError ? "budget-error" : "budget-hint"}
                   onChange={(e) => {
                     setBudget(e.target.value);
                     setInfoMessage("");
                   }}
                 />
               </label>
-              {budgetError && (
-                <p className="mt-1 text-xs text-rose-600">{budgetError}</p>
+              {budgetError ? (
+                <p id="budget-error" className="text-xs text-danger">{budgetError}</p>
+              ) : (
+                <p id="budget-hint" className="text-xs text-muted">Leave empty or enter 0 for unlimited.</p>
               )}
             </div>
 
-            <div className="relative flex min-h-[2rem] justify-center">
-              <ErrorNotification message={isSaving ? "" : error} />
-              <InfoNotification message={error ? "" : infoMessage} />
-            </div>
+            {!isSaving && (error || infoMessage) && (
+              <p
+                role={error ? "alert" : "status"}
+                className={`rounded-lg px-3 py-2 text-sm ${error ? "bg-danger-soft text-danger" : "bg-success-soft text-success"}`}
+              >
+                {error || infoMessage}
+              </p>
+            )}
 
             <Button
               type="submit"

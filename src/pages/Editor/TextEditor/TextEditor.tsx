@@ -412,11 +412,11 @@ const TextEditor: React.FC<TextEditorProps> = ({
         }
       >
         <div
-          className="editor input-editor overflow-x-hidden overflow-y-scroll rounded-md bg-slate-50 p-4"
+          className="editor input-editor overflow-x-hidden overflow-y-scroll rounded-md border border-line bg-surface p-4 text-ink"
           ref={inputContainerRef}
         ></div>
         <div
-          className="editor output-editor overflow-x-hidden overflow-y-scroll rounded-md bg-slate-50 p-4"
+          className="editor output-editor overflow-x-hidden overflow-y-scroll rounded-md border border-line bg-surface p-4 text-ink"
           ref={outputContainerRef}
         ></div>
       </div>

@@ -23,7 +23,7 @@ const GenerateControl: React.FC<GenerateControlProps> = ({
     <>
       <button
         onClick={onClick}
-        className="relative inline-block shrink-0 justify-self-center rounded-md border border-indigo-400 bg-indigo-400 px-4 py-2 text-xs font-medium text-white transition hover:bg-transparent hover:text-indigo-400 focus:outline-none focus:ring active:text-indigo-300 disabled:pointer-events-none disabled:opacity-90"
+        className="button-primary relative inline-block shrink-0 justify-self-center rounded-md border px-4 py-2 text-xs font-medium"
         disabled={isDisabled}
       >
         <AnimatePresence mode="wait">

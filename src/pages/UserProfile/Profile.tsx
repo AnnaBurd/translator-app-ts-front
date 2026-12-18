@@ -221,9 +221,9 @@ const Profile = () => {
     );
 
   return (
-    <div className="flex w-screen items-center justify-center px-4 py-6 lg:h-screen">
+    <div className="flex w-full items-center justify-center px-4 py-6 lg:h-screen">
       <motion.form
-        className="w-full max-w-5xl rounded-2xl border border-b-0 border-indigo-100 bg-white shadow-lg"
+        className="w-full max-w-5xl rounded-2xl border border-b-0 border-line bg-surface shadow-lg"
         onSubmit={handleSubmit(onSubmit)}
         initial={{
           opacity: 0,
@@ -309,7 +309,7 @@ const Profile = () => {
                 transition={{ duration: 0.2 }}
               >
                 {!selectedTab && (
-                  <span className="block w-full p-6 text-center text-sm text-slate-400">
+                  <span className="block w-full p-6 text-center text-sm text-slate-500">
                     No tab selected
                   </span>
                 )}
@@ -340,7 +340,7 @@ const Profile = () => {
             <ErrorNotification message={errorSubmitting} />
           </div>
         </div>
-        <div className="flex w-full flex-col items-center justify-between gap-2 rounded-b-xl border-t border-slate-200 bg-slate-300 px-8 py-3 sm:flex-row">
+        <div className="flex w-full flex-col items-center justify-between gap-2 rounded-b-xl border-t border-line bg-slate-100 px-8 py-3 sm:flex-row">
           <p className=" text-xs tracking-tight text-slate-500 lg:text-sm">
             Click on Submit to update your Profile Info
           </p>
@@ -351,14 +351,14 @@ const Profile = () => {
                 (key: string) =>
                   (errors[key as InputValidationField] as FieldError)?.message
               )}
-              className=" mr-2 inline-block w-fit shrink-0 overflow-hidden rounded-lg border border-indigo-400 bg-indigo-400 px-6 py-2.5 text-xs font-medium text-white transition focus:outline-none  focus:ring disabled:pointer-events-none disabled:border-indigo-200 disabled:bg-indigo-200 "
+              className="button-primary mr-2 inline-block w-fit shrink-0 overflow-hidden rounded-lg border px-6 py-2.5 text-xs font-medium"
             >
               Submit changes
             </button>
 
             <button
               type="button"
-              className=" inline-block w-fit shrink-0 rounded-lg border border-slate-400 bg-slate-400 px-6 py-2.5 text-xs font-medium text-white transition focus:outline-none focus:ring  disabled:pointer-events-none disabled:border-slate-200 disabled:bg-slate-200"
+              className="button-secondary inline-block w-fit shrink-0 rounded-lg border px-6 py-2.5 text-xs font-medium"
               onClick={onCancel}
             >
               Cancel

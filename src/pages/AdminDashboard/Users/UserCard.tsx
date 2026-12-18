@@ -30,7 +30,7 @@ const UserCard: React.FC<UserCardProps> = ({
             <p className="whitespace-no-wrap font-semibold">
               {user.firstName} {user.lastName}
             </p>
-            <span className="text-xs font-normal text-[--color-primary]">
+            <span className="text-xs font-normal text-muted">
               {user.email}
             </span>
           </div>

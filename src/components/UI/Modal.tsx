@@ -1,111 +1,133 @@
-import { AnimatePresence, Variants, motion } from "framer-motion";
+﻿import { AnimatePresence, motion, useIsPresent, useReducedMotion } from "framer-motion";
+import { useId, useLayoutEffect, useRef } from "react";
 import { createPortal } from "react-dom";
-import { useDisableBodyScroll } from "../../hooks/useDisableBodyScroll";
 
-type ModalProps = {
-  isVisible: boolean;
+type ModalContentProps = {
   isClosable?: boolean | null;
   onClose: () => void;
-  titleElement?: React.ReactNode;
+  titleElement: React.ReactNode;
   children: React.ReactNode;
-  animationVariants?: Variants;
+  panelClassName?: string;
 };
 
-const animationVariantsDefault: Variants = {
-  initial: {
-    opacity: 0,
-    translateY: "-40%",
-    translateX: "10%",
-    scale: 0.3,
-  },
-  animate: {
-    opacity: 1,
-    translateY: 0,
-    translateX: 0,
-    scale: 1,
-    transition: { duration: 0.3, ease: "easeOut" },
-  },
-  exit: {
-    opacity: 0,
-    translateY: "-20%",
-    translateX: "10%",
-    scale: 0.7,
-    transition: { duration: 0.15, ease: "easeIn" },
-  },
+type ModalProps = ModalContentProps & {
+  isVisible: boolean;
+  onExitComplete?: () => void;
 };
 
-const Modal: React.FC<ModalProps> = ({
-  isVisible,
+const fields =
+  "input:not([type=hidden], [type=radio]):enabled, input[type=radio]:checked:enabled, select:enabled, textarea:enabled, [role=combobox]:not(:disabled), [data-modal-autofocus]:not(:disabled)";
+
+function ModalContent({
   isClosable = true,
   onClose,
   titleElement,
   children,
-  animationVariants,
-}) => {
-  useDisableBodyScroll(isVisible);
+  panelClassName = "sm:w-fit",
+}: ModalContentProps) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const titleId = useId();
+  const reduceMotion = useReducedMotion();
+  const isPresent = useIsPresent();
 
-  const closeModalHandler = () => {
-    if (isClosable) onClose?.();
+  useLayoutEffect(() => {
+    const dialog = dialogRef.current!;
+    const root = document.documentElement;
+    const previousOverflow = root.style.overflowY;
+    const trigger = document.activeElement;
+    dialog.showModal();
+    root.style.overflowY = "hidden";
+
+    const focusField = () => {
+      const field = Array.from(dialog.querySelectorAll<HTMLElement>(fields)).find(
+        (element) => element.getClientRects().length > 0,
+      );
+      field?.focus({ preventScroll: true });
+    };
+
+    focusField();
+    // Some dialogs load their editable fields after opening.
+    const observer = new MutationObserver(() => {
+      if (document.activeElement === dialog || document.activeElement === closeRef.current) {
+        focusField();
+      }
+    });
+    observer.observe(dialog, { childList: true, subtree: true });
+
+    return () => {
+      observer.disconnect();
+      dialog.close();
+      root.style.overflowY = previousOverflow;
+      if (trigger instanceof HTMLElement && trigger.isConnected) trigger.focus({ preventScroll: true });
+    };
+  }, []);
+
+  const requestClose = () => {
+    if (isPresent && isClosable) onClose();
   };
+  const hidden = reduceMotion ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.98 };
+  const shown = reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 };
+  const duration = reduceMotion ? 0 : 0.18;
 
-  return createPortal(
-    <AnimatePresence>
-      {isVisible && (
-        <div className="fixed left-0 top-0 z-[500] flex h-full w-full items-center justify-center p-4">
-          <motion.div
-            key="modal-backdrop"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 0.2 }}
-            exit={{ opacity: 0 }}
-            className="absolute left-0 top-0 h-full w-full bg-slate-400"
-            onClick={closeModalHandler}
-          ></motion.div>
-
-          <motion.div
-            variants={animationVariants || animationVariantsDefault}
-            initial="initial"
-            animate="animate"
-            exit="exit"
-            layout
-            className="z-[600] mb-[8vh] w-full max-w-full content-center justify-center rounded-2xl border border-blue-100 bg-white p-3 shadow-lg sm:w-fit sm:p-4"
-            role="alert"
-          >
-            <div className="mb-3 grid grid-cols-[minmax(0,1fr),min-content] items-center">
+  return (
+    <motion.dialog
+      ref={dialogRef}
+      aria-labelledby={titleId}
+      className="fixed inset-0 m-0 h-full max-h-none w-full max-w-none bg-transparent p-0 text-ink backdrop:bg-transparent"
+      onCancel={(event) => {
+        event.preventDefault();
+        requestClose();
+      }}
+    >
+      <div className="relative isolate grid min-h-full place-items-center p-4 sm:p-6">
+        <motion.div
+          aria-hidden="true"
+          className="absolute inset-0 bg-slate-900"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 0.32 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration }}
+          onClick={requestClose}
+        />
+        <motion.div
+          className={`relative w-full max-w-full rounded-2xl border border-line bg-surface p-4 shadow-xl sm:p-6 ${panelClassName}`}
+          initial={hidden}
+          animate={shown}
+          exit={hidden}
+          transition={{ duration, ease: "easeOut" }}
+        >
+          <div className="mb-4 flex items-start justify-between gap-3">
+            <div id={titleId} className="min-w-0 self-center">
               {titleElement}
-              {isClosable !== null && (
-                <button
-                  type="button"
-                  className="-mr-1 inline-flex items-center justify-center self-start justify-self-end rounded-xl bg-white  p-2 text-slate-500 hover:bg-slate-50 hover:text-slate-800 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-slate-400"
-                  onClick={closeModalHandler}
-                >
-                  <span className="sr-only">Close</span>
-
-                  <svg
-                    className="h-5 w-5"
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2"
-                      d="M6 18L18 6M6 6l12 12"
-                    />
-                  </svg>
-                </button>
-              )}
             </div>
-
-            {children}
-          </motion.div>
-        </div>
-      )}
-    </AnimatePresence>,
-    document.getElementById("modals") as HTMLElement
+            {isClosable !== null && (
+              <button
+                ref={closeRef}
+                type="button"
+                aria-label="Close"
+                disabled={!isClosable}
+                className="-mr-2 -mt-2 shrink-0 rounded-lg p-2 text-muted enabled:hover:bg-slate-100 disabled:cursor-not-allowed"
+                onClick={requestClose}
+              >
+                <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                  <path strokeLinecap="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            )}
+          </div>
+          {children}
+        </motion.div>
+      </div>
+    </motion.dialog>
   );
-};
+}
 
-export default Modal;
+export default function Modal({ isVisible, onExitComplete, ...props }: ModalProps) {
+  return createPortal(
+    <AnimatePresence onExitComplete={onExitComplete}>
+      {isVisible && <ModalContent key="dialog" {...props} />}
+    </AnimatePresence>,
+    document.getElementById("modals")!,
+  );
+}

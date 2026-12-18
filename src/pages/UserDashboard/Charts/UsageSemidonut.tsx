@@ -19,24 +19,24 @@ const UsageSemidonut: React.FC<UsageSemidonutProps> = ({ stats }) => {
         <div className="flex flex-col items-center justify-center justify-self-center text-base font-semibold text-slate-700">
           <span className="-mb-1.5">
             <span className="text-lg font-bold text-slate-800">
-              {tokensUsageLimit.toLocaleString()}
-            </span>
-            &nbsp;tk
-          </span>
-          <span className="text-xs font-normal text-slate-500 ">
-            total limit
-          </span>
-        </div>
-        <span className="w-[1px] justify-self-center rounded-xl bg-slate-200"></span>
-        <div className="flex flex-col items-center justify-center justify-self-center text-base font-semibold text-slate-700">
-          <span className="-mb-1.5">
-            <span className="text-lg font-bold text-slate-800">
               {tokensUsed.toLocaleString()}
             </span>
             &nbsp;tk
           </span>
           <span className="text-xs font-normal text-slate-500 ">
             already used
+          </span>
+        </div>
+        <span className="w-[1px] justify-self-center rounded-xl bg-slate-200"></span>
+        <div className="flex flex-col items-center justify-center justify-self-center text-base font-semibold text-slate-700">
+          <span className="-mb-1.5">
+            <span className="text-lg font-bold text-slate-800">
+              {tokensUsageLimit.toLocaleString()}
+            </span>
+            &nbsp;tk
+          </span>
+          <span className="text-xs font-normal text-slate-500 ">
+            total limit
           </span>
         </div>
       </div>

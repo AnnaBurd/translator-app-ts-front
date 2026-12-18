@@ -1,28 +1,9 @@
-import { AnimatePresence, Variants, motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { useContext, useState } from "react";
 import AuthContext from "../../../auth/AuthContext";
 import Modal from "../../../components/UI/Modal";
 
 type WelcomeModalProps = Record<string, never>;
-
-const animationVariants: Variants = {
-  initial: {
-    opacity: 0,
-    scale: 0.3,
-  },
-  animate: {
-    opacity: 1,
-    translateY: 0,
-    translateX: 0,
-    scale: 1,
-    transition: { duration: 0.5, ease: "easeOut" },
-  },
-  exit: {
-    opacity: 0,
-    scale: 0.7,
-    transition: { duration: 0.15, ease: "easeIn" },
-  },
-};
 
 const WelcomeModal: React.FC<WelcomeModalProps> = () => {
   const { user: signedInUser, updateUserDetails } = useContext(AuthContext);
@@ -48,7 +29,6 @@ const WelcomeModal: React.FC<WelcomeModalProps> = () => {
       isVisible={isVisible}
       isClosable={null}
       onClose={closeModalHandler}
-      animationVariants={animationVariants}
       titleElement={
         <h3 className="text-md pointer-events-none font-medium text-slate-800">
           Welcome to the Translator App! 🥳
@@ -73,7 +53,7 @@ const WelcomeModal: React.FC<WelcomeModalProps> = () => {
           <motion.button
             layout="preserve-aspect"
             type="submit"
-            className=" inline-block w-fit shrink-0 rounded-lg border border-indigo-400 bg-indigo-400 px-6 py-2 text-xs font-medium text-white transition focus:outline-none focus:ring  disabled:pointer-events-none disabled:border-indigo-200 disabled:bg-indigo-200"
+            className="button-primary inline-block w-fit shrink-0 rounded-lg border px-6 py-2 text-xs font-medium"
           >
             <AnimatePresence mode="wait">
               <motion.span

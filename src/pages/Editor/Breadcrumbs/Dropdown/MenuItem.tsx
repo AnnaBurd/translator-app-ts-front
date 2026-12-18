@@ -11,7 +11,7 @@ const MenuItem: React.FC<MenuItemProps> = ({
 }) => {
   return (
     <button
-      className="flex w-full items-center gap-2 rounded-lg px-4 py-2 text-sm text-slate-500 hover:bg-slate-50 hover:text-slate-700 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-300"
+      className="flex w-full items-center gap-2 rounded-lg px-4 py-2 text-sm text-slate-500 hover:bg-slate-50 hover:text-slate-700 dark:text-slate-500 dark:hover:bg-slate-800 dark:hover:text-slate-300"
       onClick={onClick}
       role="menuitem"
     >

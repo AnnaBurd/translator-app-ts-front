@@ -43,7 +43,7 @@ const Table: React.FC<TableProps> = ({
         <col style={{ width: "6%" }}></col>
       </colgroup>
       <thead className="relative z-[20] border-separate border-spacing-0 overflow-hidden rounded-lg">
-        <tr className="text-md bg-[--color-primary] text-left text-xs tracking-widest text-white">
+        <tr className="bg-primary text-left text-xs tracking-wide text-white">
           <th className="px-5 py-3 font-semibold first:rounded-ss-lg last:rounded-se-lg">
             User
           </th>
@@ -69,7 +69,7 @@ const Table: React.FC<TableProps> = ({
       </thead>
       <AnimatePresence mode={"popLayout"}>
         <motion.tbody
-          className={`relative z-[0] bg-white text-[--color-dark]`}
+          className={`relative z-[0] bg-surface text-[--color-dark]`}
           variants={variants}
           initial="initial"
           animate={isLoading ? "closed" : hasPreloaded ? "preloaded" : "open"}

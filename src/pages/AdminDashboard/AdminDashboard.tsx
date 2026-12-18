@@ -284,7 +284,7 @@ export default function AdminDashboard() {
         )}
 
         <motion.div
-          className={`my-2 flex flex-col items-center rounded-2xl border-[1px] border-t border-slate-200 bg-white px-5 py-5 sm:flex-row sm:justify-between lg:my-0   lg:border-none ${
+          className={`my-2 flex flex-col items-center rounded-2xl border-[1px] border-t border-line bg-surface px-5 py-5 sm:flex-row sm:justify-between lg:my-0   lg:border-none ${
             !users || users?.length === 0
               ? "lg:rounded-lg"
               : "lg:rounded-none lg:rounded-b-lg"

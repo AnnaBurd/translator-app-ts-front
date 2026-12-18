@@ -19,11 +19,11 @@ const Document: React.FC<DocumentProps> = forwardRef<
       animate={{ scale: 1, opacity: 1 }}
       exit={{ scale: 0.8, opacity: 0 }}
       transition={{ type: "spring", mass: 0.35, damping: 10 }}
-      className="group/doc rounded-2xl border-[1px] border-slate-200 shadow-md transition-shadow duration-300 hover:shadow-xl"
+      className="group/doc relative rounded-2xl border-[1px] border-line shadow-md transition-shadow duration-300 hover:shadow-xl"
       ref={ref}
     >
       <Link
-        className="relative block h-full w-full rounded-xl bg-white p-6 md:px-4 lg:p-6"
+        className="relative block h-full w-full rounded-xl bg-surface p-6 md:px-4 lg:p-6"
         to={`/editor/${doc.slug}`}
       >
         <div className="absolute right-4 top-4 flex gap-1">
@@ -35,11 +35,11 @@ const Document: React.FC<DocumentProps> = forwardRef<
           {doc?.changedAt &&
             Date.parse(doc.changedAt) >
               Date.now() - 1000 * 60 * 60 * 24 * 7 && (
-              <span className="rounded-xl bg-blue-100 px-3 py-1.5 text-xs text-blue-700 dark:bg-blue-700 dark:text-blue-100">
+              <span className="rounded-xl bg-primary-soft px-3 py-1.5 text-xs text-primary">
                 new
               </span>
             )}
-          <span className="rounded-xl bg-green-100 px-3 py-1.5 text-xs font-medium text-green-600">
+          <span className="rounded-xl bg-success-soft px-3 py-1.5 text-xs font-medium text-success">
             {doc.lang}-{doc.translationLang}
           </span>
         </div>
@@ -57,41 +57,41 @@ const Document: React.FC<DocumentProps> = forwardRef<
         <p className="mt-2 line-clamp-2 text-sm leading-5 text-slate-600 ">
           {doc.translationPreview?.trim()}
         </p>
-        <button
-          onClick={(event) => {
-            event.preventDefault();
-            onDelete(doc.slug);
-          }}
-          className="group absolute bottom-3 right-3 z-30  items-center  justify-center rounded-xl bg-white  p-2 text-slate-500 transition-opacity delay-0 duration-300 hover:bg-slate-50 hover:text-slate-800  focus:outline-none focus:ring-2 focus:ring-inset focus:ring-slate-400 group-hover/doc:visible group-hover:z-[150] group-hover/doc:inline-flex group-hover/doc:opacity-100 group-hover/doc:delay-150 group-hover/doc:duration-1000 lg:invisible lg:opacity-0"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            strokeWidth="1.5"
-            stroke="currentColor"
-            className="h-5 w-5"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"
-            />
-          </svg>
-
-          <span className="invisible absolute  -left-40 -top-10 z-50 -translate-x-1/2 translate-y-[1.5rem] whitespace-pre rounded bg-slate-900 px-2 py-1.5 text-xs font-medium text-white opacity-0 transition-opacity delay-300 duration-500 lg:group-hover:visible lg:group-hover:left-1/2 lg:group-hover:top-1/2 lg:group-hover:z-[200] lg:group-hover:opacity-100">
-            {`Delete ${
-              doc.title
-                ? `"${
-                    doc.title.length > 25
-                      ? doc.title.slice(0, 25) + "..."
-                      : doc.title
-                  }"`
-                : "document"
-            }`}
-          </span>
-        </button>
       </Link>
+      <button
+        type="button"
+        aria-label={doc.title ? "Delete " + doc.title : "Delete document"}
+        onClick={() => onDelete(doc.slug)}
+        className="group absolute bottom-3 right-3 z-30 inline-flex items-center justify-center rounded-xl bg-surface p-2 text-muted transition-opacity hover:bg-slate-50 hover:text-danger group-focus-within/doc:opacity-100 group-hover/doc:opacity-100 lg:opacity-0"
+      >
+        <svg
+          aria-hidden="true"
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          strokeWidth="1.5"
+          stroke="currentColor"
+          className="h-5 w-5"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"
+          />
+        </svg>
+
+        <span aria-hidden="true" className="invisible absolute  -left-40 -top-10 z-50 -translate-x-1/2 translate-y-[1.5rem] whitespace-pre rounded bg-slate-900 px-2 py-1.5 text-xs font-medium text-white opacity-0 transition-opacity delay-300 duration-500 lg:group-hover:visible lg:group-hover:left-1/2 lg:group-hover:top-1/2 lg:group-hover:z-[200] lg:group-hover:opacity-100">
+          {`Delete ${
+            doc.title
+              ? `"${
+                  doc.title.length > 25
+                    ? doc.title.slice(0, 25) + "..."
+                    : doc.title
+                }"`
+              : "document"
+          }`}
+        </span>
+      </button>
     </motion.div>
   );
 });
