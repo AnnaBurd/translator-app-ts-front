@@ -1,6 +1,7 @@
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 // import OAuth from "../../auth/OAuth";
 import AnimatedPage from "../../components/animations/AnimatedPage";
+import useWarmUpApi from "../../hooks/useWarmUpApi";
 import { useContext, useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
@@ -35,6 +36,9 @@ const inputValidationSchema = yup
   .required();
 
 export default function Restore() {
+  // Wake up the API (free hosting tier sleeps when idle) while the user is typing
+  useWarmUpApi();
+
   // User email and password reset token
   const [emailReset, setEmailReset] = useState("");
   const [tokenReset, setTokenReset] = useState("");
