@@ -1,8 +1,10 @@
 import ErrorNotification from "../Editor/TextEditor/Notifications/ErrorNotification";
 import { FieldErrors, UseFormRegister } from "react-hook-form";
 import { FormDataType } from "./Form/FormDataType";
+import { useEffect, useState } from "react";
 
-import Config from "../../../config.json";
+import { getUserPhotoUrl } from "../../utils/userPhoto";
+import { ACCEPTED_IMAGE_TYPES } from "../../utils/resizeImage";
 
 type SidePanelProps = {
   firstName: string;
@@ -11,7 +13,6 @@ type SidePanelProps = {
   registeredSince: Date;
   photoUrl: string;
   uploadedPhotos: FileList | undefined;
-  // onPhotoUpload: (photo: File) => void;
   registerFormFields: UseFormRegister<FormDataType>;
   formErrors: FieldErrors<FormDataType>;
 };
@@ -23,47 +24,27 @@ const SidePanel: React.FC<SidePanelProps> = ({
   photoUrl,
   registeredSince,
   uploadedPhotos,
-  // onPhotoUpload,
   registerFormFields,
   formErrors,
 }) => {
-  // const [selectedFile, setSelectedFile] = useState<File | null>(null);
-  // const [isUploadingPhoto, setIsUploadingPhoto] = useState(false);
-  // const [errorUploadingPhoto, setErrorUploadingPhoto] = useState("");
+  // Note: the selected image is resized/compressed right before the upload (see Profile.tsx), here the original file is previewed
+  const selectedPhoto =
+    uploadedPhotos && uploadedPhotos.length > 0 ? uploadedPhotos[0] : null;
+  const [selectedPhotoPreviewUrl, setSelectedPhotoPreviewUrl] = useState("");
 
-  // const handlePhotoUpload = async (
-  //   event: React.ChangeEvent<HTMLInputElement>
-  // ) => {
-  //   console.log("handlePhotoUpload", event);
-  //   setErrorUploadingPhoto("");
+  useEffect(() => {
+    if (!selectedPhoto) {
+      setSelectedPhotoPreviewUrl("");
+      return;
+    }
 
-  //   if (!event.target.files) {
-  //     setErrorUploadingPhoto("Please select an image file");
-  //     return;
-  //   }
+    const objectUrl = URL.createObjectURL(selectedPhoto);
+    setSelectedPhotoPreviewUrl(objectUrl);
 
-  //   const imageFile = event.target.files[0];
+    return () => URL.revokeObjectURL(objectUrl);
+  }, [selectedPhoto]);
 
-  //   if (imageFile.size > 1000000) {
-  //     setErrorUploadingPhoto("Image file size must be less than 1MB");
-  //     return;
-  //   }
-
-  //   console.log("uploading photo", imageFile);
-
-  //   onPhotoUpload(imageFile);
-  // };
-
-  // console.log("SidePanel - uploaded photo", uploadedPhotos);
-  const isUrlFull = photoUrl?.includes("http");
-
-  const currentPhotoUrl = photoUrl
-    ? isUrlFull
-      ? photoUrl
-      : `${Config.STATIC_URL}/${photoUrl}`
-    : `https://ui-avatars.com/api/?size=64&font-size=0.4&bold=true&background=ffffff&color=718398&name=${
-        (firstName && firstName[0]) || ""
-      }`;
+  const currentPhotoUrl = getUserPhotoUrl(photoUrl, firstName, "ffffff");
 
   return (
     <div className="flex h-full flex-col items-center justify-between gap-12">
@@ -77,11 +58,7 @@ const SidePanel: React.FC<SidePanelProps> = ({
         <div className="mb-3 h-24 w-24">
           <img
             className="h-full w-full rounded-full"
-            src={
-              uploadedPhotos && uploadedPhotos?.length > 0
-                ? URL.createObjectURL(uploadedPhotos[0])
-                : currentPhotoUrl
-            }
+            src={selectedPhotoPreviewUrl || currentPhotoUrl}
             alt="profile photo preview"
           />
         </div>
@@ -92,7 +69,7 @@ const SidePanel: React.FC<SidePanelProps> = ({
           <input
             id="photo-upload"
             type="file"
-            accept="image/png, image/jpeg"
+            accept={ACCEPTED_IMAGE_TYPES.join(", ")}
             multiple={false}
             {...registerFormFields("selectedImage")}
             // onChange={handlePhotoUpload}

@@ -10,7 +10,8 @@ import PasswordManagement from "./Form/PasswordManagement";
 
 import { FieldError, useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
-import useFetchPrivate from "../../hooks/useFetchPrivate";
+import useFetchPrivate, { ApiError } from "../../hooks/useFetchPrivate";
+import { MAX_UPLOAD_IMAGE_BYTES, resizeImage } from "../../utils/resizeImage";
 
 import { FormDataType } from "./Form/FormDataType";
 import useDataPrivate from "../../hooks/useDataPrivate";
@@ -28,6 +29,16 @@ const initialTabs: Tab[] = [
   { label: "password-management", title: "Change Password" },
   { label: "account-management", title: "Delete Profile" },
 ];
+
+/** Error with a message that can be shown to the user as is */
+class ProfileFormError extends Error {}
+
+const getSubmitErrorMessage = (error: unknown) => {
+  if (error instanceof ProfileFormError) return error.message;
+  if (error instanceof ApiError && error.hasServerMessage) return error.message;
+
+  return "Error submitting changes, please verify provided data before submitting again";
+};
 
 const Profile = () => {
   const {
@@ -102,7 +113,7 @@ const Profile = () => {
 
         setIsSubmitting(false);
       } catch (error) {
-        setErrorSubmitting((error as Error).message || "An error occurred");
+        setErrorSubmitting(getSubmitErrorMessage(error));
         setIsSubmitting(false);
       }
       updateAccessToken("");
@@ -121,12 +132,31 @@ const Profile = () => {
       setIsSubmitting(true);
 
       const formData = new FormData();
-      Object.entries(data).forEach(([key, value]) => {
-        // console.log("key: ", key);
-        // console.log("value: ", value, value === undefined);
-        if (value !== undefined && value !== "") formData.append(key, value);
-        // formData.append(key, value);
-      });
+      for (const [key, value] of Object.entries(data)) {
+        if (value === undefined || value === "") continue;
+
+        // Resize and compress the selected photo before the upload (server only accepts small webp/jpeg/png avatars)
+        if (key === "selectedImage" && value instanceof File) {
+          let avatar: File;
+          try {
+            avatar = await resizeImage(value);
+          } catch (error) {
+            throw new ProfileFormError(
+              (error as Error)?.message || "Could not process the selected image."
+            );
+          }
+
+          if (avatar.size > MAX_UPLOAD_IMAGE_BYTES)
+            throw new ProfileFormError(
+              "The selected image is too large even after compression, please choose another photo."
+            );
+
+          formData.append(key, avatar, avatar.name);
+          continue;
+        }
+
+        formData.append(key, value);
+      }
 
       // console.log("formData: ", formData, formData.get("firstName"));
       // console.log("formData: ", formData, formData.get("selectedImage"));
@@ -153,7 +183,7 @@ const Profile = () => {
 
       reset();
     } catch (error) {
-      setErrorSubmitting((error as Error).message || "An error occurred");
+      setErrorSubmitting(getSubmitErrorMessage(error));
       setIsSubmitting(false);
     }
   };
@@ -165,7 +195,8 @@ const Profile = () => {
   const onCancel = () => {
     const doesAnyHistoryEntryExist = location.key !== "default";
 
-    doesAnyHistoryEntryExist ? navigate(-1) : navigate("/dashboard");
+    if (doesAnyHistoryEntryExist) navigate(-1);
+    else navigate("/dashboard");
   };
 
   if (!signedInUser)
@@ -306,13 +337,7 @@ const Profile = () => {
 
             <hr className="my-3 border-slate-100 md:my-6" />
 
-            <ErrorNotification
-              message={
-                errorSubmitting
-                  ? "Error submitting changes, please verify provided data before submitting again"
-                  : ""
-              }
-            />
+            <ErrorNotification message={errorSubmitting} />
           </div>
         </div>
         <div className="flex w-full flex-col items-center justify-between gap-2 rounded-b-xl border-t border-slate-200 bg-slate-300 px-8 py-3 sm:flex-row">

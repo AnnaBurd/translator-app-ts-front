@@ -1,4 +1,8 @@
 import * as yup from "yup";
+import { ACCEPTED_IMAGE_TYPES } from "../../../utils/resizeImage";
+
+/** Max size of the originally selected photo (it is compressed before the upload) */
+const MAX_SELECTED_IMAGE_BYTES = 20 * 1024 * 1024;
 
 export type InputValidationField =
   | "firstName"
@@ -68,9 +72,20 @@ export const inputValidationSchema = yup.object({
   selectedImage: yup
     .mixed<File>()
     .transform((value) => (value as File[])[0])
-    .test("fileSize", "Image file size must be less than 1MB", (value) => {
+    .test(
+      "fileType",
+      "Please select a PNG, JPEG or WebP image",
+      (value) => {
+        if (!value) return true; // attachment is optional
+
+        // Some browsers do not report the type - let the resize step validate the file then
+        return !value.type || ACCEPTED_IMAGE_TYPES.includes(value.type);
+      }
+    )
+    // Note: the selected image is resized and compressed client-side before the upload, so large photos are fine here
+    .test("fileSize", "Image file size must be less than 20MB", (value) => {
       if (!value) return true; // attachment is optional
 
-      return value.size <= 1000000;
+      return value.size <= MAX_SELECTED_IMAGE_BYTES;
     }),
 });
