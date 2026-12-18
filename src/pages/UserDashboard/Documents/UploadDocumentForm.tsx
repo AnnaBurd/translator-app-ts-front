@@ -17,7 +17,7 @@ enum LanguageOptions {
 }
 
 type FormData = {
-  file: any;
+  file: FileList;
   lang: LanguageOptions;
   translationLang: LanguageOptions;
 };
@@ -26,7 +26,7 @@ type FormData = {
 const inputValidationSchema = yup
   .object({
     file: yup
-      .mixed()
+      .mixed<FileList>()
       .required("Please select a file to upload")
       .test("fileSize", "The file is too large", (value) => {
         // if (!value || !(value as FileList).length) return true; // attachment is optional
@@ -75,7 +75,6 @@ const UploadDocumentForm = ({
     formState: { errors },
   } = useForm<FormData>({
     defaultValues: {
-      file: null,
       lang: LanguageOptions.vn,
       translationLang: LanguageOptions.ru,
     },

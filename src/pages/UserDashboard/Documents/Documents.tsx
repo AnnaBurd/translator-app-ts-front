@@ -85,7 +85,7 @@ const Documents: React.FC<DocumentsProps> = ({
     >
       <Search
         onSearch={(query) => {
-          searchQuery !== query && setSearchQuery(query);
+          if (searchQuery !== query) setSearchQuery(query);
         }}
         searchQuery={searchQuery}
       ></Search>

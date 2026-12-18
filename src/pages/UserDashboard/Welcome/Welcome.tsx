@@ -17,8 +17,8 @@ const Welcome: React.FC<WelcomeProps> = ({ stats }) => {
     ? `Welcome, ${user.firstName}!`
     : `Welcome back, ${user.firstName}!`;
 
-  let welcomeMessage = "";
-  let welcomeHint = "";
+  let welcomeMessage: string;
+  let welcomeHint: string;
 
   if (user.newUser) {
     welcomeMessage =

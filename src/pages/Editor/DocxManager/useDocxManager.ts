@@ -42,20 +42,24 @@ export type Paragraph = {
   };
 };
 
+/** Node of the docx xml tree parsed by fast-xml-parser (preserveOrder mode) - its shape depends on the document content */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type XMLNode = any;
+
 export type DocxDocument = {
   title?: string;
   slug?: string;
   paragraphs: Paragraph[];
-  documentContentXMLobj: any;
+  documentContentXMLobj: XMLNode;
   unzippedFile: JSZip;
 };
 
-const getParagraphsContent = (documentContentXMLobj: any) => {
+const getParagraphsContent = (documentContentXMLobj: XMLNode) => {
   const paragraphsContent: Paragraph[] = [];
 
   const documentBody = documentContentXMLobj[1]["w:document"][0]["w:body"];
 
-  documentBody.forEach((childNode: any, bodyChildNodeNum: number) => {
+  documentBody.forEach((childNode: XMLNode, bodyChildNodeNum: number) => {
     const paragraphNode = childNode["w:p"];
     if (!paragraphNode) return;
 
@@ -69,7 +73,7 @@ const getParagraphsContent = (documentContentXMLobj: any) => {
       },
     };
 
-    paragraphNode.forEach((childNode: any, paragraphChildNodeNum: number) => {
+    paragraphNode.forEach((childNode: XMLNode, paragraphChildNodeNum: number) => {
       const textNode = childNode["w:t"];
 
       if (textNode) {
@@ -80,7 +84,7 @@ const getParagraphsContent = (documentContentXMLobj: any) => {
       const runNode = childNode["w:r"];
 
       if (runNode) {
-        runNode.forEach((childNode: any, runChildNodeNum: number) => {
+        runNode.forEach((childNode: XMLNode, runChildNodeNum: number) => {
           const textNode = childNode["w:t"];
           if (!textNode || textNode?.length === 0) return;
 
