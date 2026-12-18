@@ -19,6 +19,7 @@
   --color-dark: theme(colors.muted);
   --color-light: theme(colors.primary.soft);
   --color-white: theme(colors.surface);
+  --color-danger-soft: theme(colors.danger.soft);
   --color-accent: theme(colors.danger.DEFAULT);
 
   color-scheme: light;
@@ -88,7 +89,7 @@ html::-webkit-scrollbar-thumb:hover {
 
   .field-control {
     @apply rounded-md border border-field bg-surface text-ink shadow-sm
-      placeholder:text-muted disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-muted
+      placeholder:text-muted aria-[invalid=true]:border-danger disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-muted
       focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary;
   }
 }

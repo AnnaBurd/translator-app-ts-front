@@ -69,7 +69,7 @@ const Table: React.FC<TableProps> = ({
       </thead>
       <AnimatePresence mode={"popLayout"}>
         <motion.tbody
-          className={`relative z-[0] bg-white text-[--color-dark]`}
+          className={`relative z-[0] bg-surface text-[--color-dark]`}
           variants={variants}
           initial="initial"
           animate={isLoading ? "closed" : hasPreloaded ? "preloaded" : "open"}

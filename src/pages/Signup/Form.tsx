@@ -122,11 +122,7 @@ const Form = () => {
             <input
               {...register("firstName")}
               id="firstName"
-              className={` mt-1 h-10 w-full rounded-md border-slate-200 bg-white p-2 text-sm  shadow-sm transition-colors duration-300 focus-within:outline-1 ${
-                errors.firstName
-                  ? "text-danger focus-within:outline-rose-400"
-                  : "text-slate-700 focus-within:outline-slate-400"
-              }`}
+              className="field-control mt-1 h-10 w-full px-3 text-sm"
               autoComplete="given-name"
               aria-invalid={errors.firstName ? "true" : "false"}
             />
@@ -147,11 +143,7 @@ const Form = () => {
             <input
               {...register("lastName")}
               id="lastName"
-              className={` mt-1 h-10 w-full rounded-md border-slate-200 bg-white p-2 text-sm  shadow-sm transition-colors duration-300 focus-within:outline-1 ${
-                errors.lastName
-                  ? "text-danger focus-within:outline-rose-400"
-                  : "text-slate-700 focus-within:outline-slate-400"
-              }`}
+              className="field-control mt-1 h-10 w-full px-3 text-sm"
               autoComplete="family-name"
               aria-invalid={errors.lastName ? "true" : "false"}
             />
@@ -172,11 +164,7 @@ const Form = () => {
             <input
               {...register("email")}
               id="email"
-              className={` mt-1 h-10 w-full rounded-md border-slate-200 bg-white p-2 text-sm  shadow-sm transition-colors duration-300 focus-within:outline-1  ${
-                errors.email
-                  ? "text-danger focus-within:outline-rose-400"
-                  : "text-slate-700 focus-within:outline-slate-400"
-              }`}
+              className="field-control mt-1 h-10 w-full px-3 text-sm"
               autoComplete="email"
               aria-invalid={errors.email ? "true" : "false"}
             />
@@ -203,11 +191,7 @@ const Form = () => {
             <input
               {...register("password")}
               id="password"
-              className={` mt-1 h-10 w-full rounded-md border-slate-200 bg-white p-2 text-sm  shadow-sm transition-colors duration-300 focus-within:outline-1 ${
-                errors.password
-                  ? "text-danger focus-within:outline-rose-400"
-                  : "text-slate-700 focus-within:outline-slate-400"
-              }`}
+              className="field-control mt-1 h-10 w-full px-3 text-sm"
               type="password"
               autoComplete="new-password"
               aria-invalid={errors.password ? "true" : "false"}
@@ -266,7 +250,7 @@ const Form = () => {
                   key="signin-link-onerror"
                   className="mt-4 text-sm leading-4 text-slate-500 sm:mt-0"
                 >
-                  <span className="text-danger opacity-80">
+                  <span className="text-danger">
                     Ups! Could not signup with these credentials.
                   </span>{" "}
                   <br></br>Do you want to{" "}

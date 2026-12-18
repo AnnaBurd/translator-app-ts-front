@@ -315,7 +315,7 @@ export default function Restore() {
                   }
                 : {}
             }
-            className={`relative mb-0 mt-4  overflow-hidden rounded-lg border border-slate-200 p-4 shadow-lg sm:p-6 lg:p-8`}
+            className={`relative mb-0 mt-4  overflow-hidden rounded-lg border border-line bg-surface p-4 shadow-lg sm:p-6 lg:p-8`}
             onSubmit={handleSubmit(onSubmit)}
           >
             {isSubmitting && (
@@ -358,11 +358,7 @@ export default function Restore() {
                 <div className="relative">
                   <input
                     {...register("email")}
-                    className={`w-full rounded-lg border-slate-200 p-4 pe-12 text-sm shadow-sm transition-colors duration-300 focus-within:outline-1 ${
-                      errors.email
-                        ? "text-danger focus-within:outline-rose-400"
-                        : "text-slate-700 focus-within:outline-slate-400"
-                    }`}
+                    className="field-control w-full p-4 pe-12 text-sm"
                     placeholder="Enter email"
                     // id="email"
                     autoComplete="email"
@@ -412,11 +408,7 @@ export default function Restore() {
                   <input
                     {...register("resetToken")}
                     // type={passwordVisible ? "text" : "password"}
-                    className={`w-full rounded-lg border-slate-200 p-4 pe-12 text-sm shadow-sm transition-colors duration-300 focus-within:outline-1 ${
-                      errors.email
-                        ? "text-danger focus-within:outline-rose-400"
-                        : "text-slate-700 focus-within:outline-slate-400"
-                    }`}
+                    className="field-control w-full p-4 pe-12 text-sm"
                     placeholder="Enter activation code"
                     autoComplete="one-time-code"
                     aria-invalid={errors.email ? "true" : "false"}
@@ -501,11 +493,7 @@ export default function Restore() {
                     <input
                       {...register("newPassword")}
                       // type={passwordVisible ? "text" : "password"}
-                      className={`w-full rounded-lg border-slate-200 p-4 pe-12 text-sm shadow-sm transition-colors duration-300 focus-within:outline-1 ${
-                        errors.email
-                          ? "text-danger focus-within:outline-rose-400"
-                          : "text-slate-700 focus-within:outline-slate-400"
-                      }`}
+                      className="field-control w-full p-4 pe-12 text-sm"
                       placeholder="New password"
                       autoComplete="new-password"
                       aria-invalid={errors.email ? "true" : "false"}
@@ -586,11 +574,7 @@ export default function Restore() {
                     <input
                       {...register("confirmPassword")}
                       // type={passwordVisible ? "text" : "password"}
-                      className={`w-full rounded-lg border-slate-200 p-4 pe-12 text-sm shadow-sm transition-colors duration-300 focus-within:outline-1 ${
-                        errors.confirmPassword
-                          ? "text-danger focus-within:outline-rose-400"
-                          : "text-slate-700 focus-within:outline-slate-400"
-                      }`}
+                      className="field-control w-full p-4 pe-12 text-sm"
                       placeholder="Confirm password"
                       autoComplete="confirm-password"
                       aria-invalid={errors.confirmPassword ? "true" : "false"}

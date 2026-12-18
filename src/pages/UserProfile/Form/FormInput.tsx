@@ -30,11 +30,7 @@ const FormInput: React.FC<FormInputProps> = ({
       <input
         {...registerFormFields(id)}
         id={id}
-        className={` h-9 w-full rounded-md  border-2  bg-white p-2  text-sm text-slate-700 shadow-inner transition-colors duration-300 focus-within:outline-1 ${
-          errorMessage
-            ? "border-rose-200  focus-within:outline-rose-400"
-            : "border-slate-200  focus-within:outline-slate-400"
-        }`}
+        className="field-control h-9 w-full px-3 text-sm"
         autoComplete={autocomplete || "off"}
         aria-invalid={errorMessage ? "true" : "false"}
         type={type || "text"}

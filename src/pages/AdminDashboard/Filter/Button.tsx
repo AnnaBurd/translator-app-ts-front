@@ -19,16 +19,16 @@ const Button: React.FC<ButtonProps> = ({
 
   switch (color) {
     case "green":
-      btnStyles += ` hover:bg-emerald-50 hover:text-emerald-500 active:bg-emerald-50 ${
-        isActive ? "bg-emerald-50 text-emerald-500" : "text-slate-600"
+      btnStyles += ` hover:bg-success-soft hover:text-success active:bg-success-soft ${
+        isActive ? "bg-success-soft text-success" : "text-slate-600"
       }`;
       spanStyles += ` group-hover:bg-success group-hover:text-white ${
         isActive ? "bg-success text-white" : "bg-slate-300"
       }`;
       break;
     case "red":
-      btnStyles += ` hover:bg-rose-50 hover:text-rose-500 active:bg-rose-50 ${
-        isActive ? "bg-rose-50 text-rose-500" : "text-slate-600"
+      btnStyles += ` hover:bg-danger-soft hover:text-danger active:bg-danger-soft ${
+        isActive ? "bg-danger-soft text-danger" : "text-slate-600"
       }`;
       spanStyles += ` group-hover:bg-danger group-hover:text-white ${
         isActive ? "bg-danger text-white" : "bg-slate-300"
