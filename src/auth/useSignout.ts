@@ -1,6 +1,6 @@
 import { useContext } from "react";
 import { useNavigate } from "react-router-dom";
-import Config from "../../config.json";
+import { API_BASE_URL } from "../config";
 import AuthContext from "./AuthContext";
 
 /**
@@ -16,7 +16,7 @@ const useSignout = () => {
 
   const signout = async () => {
     try {
-      const response = await fetch(`${Config.API_BASE_URL}/users/signout`, {
+      const response = await fetch(`${API_BASE_URL}/users/signout`, {
         method: "GET",
         credentials: "include",
         headers: {

@@ -2,6 +2,9 @@ import { Link } from "react-router-dom";
 // import OAuth from "../../auth/OAuth";
 import useSignin from "../../auth/useSignin";
 import AnimatedPage from "../../components/animations/AnimatedPage";
+import useWarmUpApi from "../../hooks/useWarmUpApi";
+import useIsTakingLong from "../../hooks/useIsTakingLong";
+import ServerWakeUpHint from "../../components/UI/ServerWakeUpHint";
 import { useState } from "react";
 import { motion } from "framer-motion";
 
@@ -26,6 +29,9 @@ const inputValidationSchema = yup
   .required();
 
 export default function Signin() {
+  // Wake up the API (free hosting tier sleeps when idle) while the user is typing
+  useWarmUpApi();
+
   const [passwordVisible, setPasswordVisible] = useState(false);
 
   const signin = useSignin();
@@ -41,12 +47,14 @@ export default function Signin() {
 
   const [isLoading, setIsLoading] = useState(false);
   const [errorSigningIn, setErrorSigningIn] = useState("");
+  // First request after the API server was idle can take up to a minute (cold start)
+  const isTakingLong = useIsTakingLong(isLoading);
 
   const onSubmit = async (data: FormData) => {
     try {
       setIsLoading(true);
       await signin(data);
-    } catch (error) {
+    } catch {
       setIsLoading(false);
 
       setErrorSigningIn("Could not signin with these credentials.");
@@ -309,11 +317,15 @@ export default function Signin() {
 
             <button
               type="submit"
-              disabled={errors.email || errors.password ? true : false}
+              disabled={
+                isLoading || errors.email || errors.password ? true : false
+              }
               className="mb-4 block w-full rounded-md border border-indigo-400 bg-indigo-400 px-12 py-3 text-sm font-medium text-white transition hover:bg-transparent hover:text-indigo-400 focus:outline-none focus:ring active:text-indigo-300 disabled:pointer-events-none disabled:border-slate-200 disabled:bg-slate-200"
             >
-              Sign in
+              {isLoading ? "Signing in..." : "Sign in"}
             </button>
+
+            <ServerWakeUpHint isVisible={isTakingLong} />
 
             {errorSigningIn && (
               <p className="mb-1 text-center text-sm text-slate-500">

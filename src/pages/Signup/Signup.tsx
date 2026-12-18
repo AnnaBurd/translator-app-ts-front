@@ -1,10 +1,14 @@
 import { useState } from "react";
 import AnimatedPage from "../../components/animations/AnimatedPage";
+import useWarmUpApi from "../../hooks/useWarmUpApi";
 import Form from "./Form";
 import Image from "./Image";
 import Loader from "../../components/Loaders/Loader";
 
 export default function Signup() {
+  // Wake up the API (free hosting tier sleeps when idle) while the user is typing
+  useWarmUpApi();
+
   const [isLoading, setIsLoading] = useState(true);
 
   // console.log("render");

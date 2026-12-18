@@ -6,12 +6,14 @@ import { Link } from "react-router-dom";
 
 import useSignup from "../../auth/useSignup";
 import Button from "../../components/UI/Button";
+import ServerWakeUpHint from "../../components/UI/ServerWakeUpHint";
+import useIsTakingLong from "../../hooks/useIsTakingLong";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
 type FormData = {
-  firstName: string | undefined;
-  lastName: string | undefined;
+  firstName?: string;
+  lastName?: string;
   email: string;
   password: string;
 };
@@ -44,6 +46,8 @@ const Form = () => {
 
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
+  // First request after the API server was idle can take up to a minute (cold start)
+  const isTakingLong = useIsTakingLong(isLoading);
 
   const onSubmit = async (data: FormData) => {
     setIsLoading(true);
@@ -233,9 +237,9 @@ const Form = () => {
           <div className="col-span-6 sm:flex sm:items-center sm:gap-4">
             <Button
               type="submit"
-              disabled={errors.email || errors.password ? true : false}
+              disabled={isLoading || errors.email || errors.password ? true : false}
             >
-              Create an account
+              {isLoading ? "Creating an account..." : "Create an account"}
             </Button>
 
             <AnimatePresence mode="wait">
@@ -273,6 +277,10 @@ const Form = () => {
                 </motion.p>
               )}
             </AnimatePresence>
+          </div>
+
+          <div className="col-span-6">
+            <ServerWakeUpHint isVisible={isTakingLong} />
           </div>
         </form>
 

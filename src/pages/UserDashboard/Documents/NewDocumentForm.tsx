@@ -16,7 +16,7 @@ enum LanguageOptions {
 }
 
 type FormData = {
-  title: string | undefined;
+  title?: string;
   lang: LanguageOptions;
   translationLang: LanguageOptions;
 };

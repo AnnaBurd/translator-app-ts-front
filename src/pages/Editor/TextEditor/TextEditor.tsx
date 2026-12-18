@@ -12,7 +12,7 @@ import { BlockMutationEvent } from "@editorjs/editorjs/types/events/block";
 import { Doc } from "../../../@types/doc";
 import { blockToOutputBlock, outputBlockToBlock } from "./helper";
 import { initInputEditor, initOutputEditor } from "./init";
-import useFetchPrivate from "../../../hooks/useFetchPrivate";
+import useFetchPrivate, { ApiError } from "../../../hooks/useFetchPrivate";
 
 import "./TextEditor.sass";
 import GenerateControl from "./Controls/GenerateControl";
@@ -22,6 +22,14 @@ import { DocxDocument } from "../DocxManager/useDocxManager";
 import ErrorNotification from "./Notifications/ErrorNotification";
 import InfoNotification from "./Notifications/InfoNotification";
 import ThemeContext from "../../../context/ThemeContext";
+
+/**
+ * Prefer messages provided by the API (e.g. user is out of tokens, account blocked, app-wide monthly budget is used up), otherwise use the fallback message.
+ */
+const getUserFacingError = (error: unknown, fallbackMessage: string) =>
+  error instanceof ApiError && error.hasServerMessage
+    ? error.message
+    : fallbackMessage;
 
 type TextEditorProps = {
   document: Doc | null; // Document from the database
@@ -193,7 +201,10 @@ const TextEditor: React.FC<TextEditorProps> = ({
         blocksDeleted.current = [];
       } catch (e) {
         // console.log("Could not remove blocks from the database", e);
-        errorApplyingChanges = "Could not remove blocks from the database";
+        errorApplyingChanges = getUserFacingError(
+          e,
+          "Could not remove blocks from the database"
+        );
       }
     }
     if (errorApplyingChanges) {
@@ -305,9 +316,10 @@ const TextEditor: React.FC<TextEditorProps> = ({
         if (isUpdatedBlock) await applyChangesToUpdatedBlock(block, index);
       } catch (e) {
         // console.log("💥Could not apply changes to new block or edit block", e);
-        errorApplyingChanges = `Could not fetch translation to paragraph ${
-          index + 1
-        }`;
+        errorApplyingChanges = getUserFacingError(
+          e,
+          `Could not fetch translation to paragraph ${index + 1}`
+        );
         break;
       }
     }

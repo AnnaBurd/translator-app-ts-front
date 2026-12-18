@@ -4,11 +4,11 @@
 // export type FormData = yup.InferType<typeof inputValidationSchema>;
 
 export type FormDataType = {
-  firstName: string | undefined;
-  lastName: string | undefined;
-  newEmail: string | undefined;
-  currentPassword: string | undefined;
-  newPassword: string | undefined;
-  confirmDelete: string | undefined;
-  selectedImage: File | undefined;
+  firstName?: string;
+  lastName?: string;
+  newEmail?: string;
+  currentPassword?: string;
+  newPassword?: string;
+  confirmDelete?: string;
+  selectedImage?: File;
 };

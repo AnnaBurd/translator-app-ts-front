@@ -1,3 +1,21 @@
+# Reference: https://docs.netlify.com/configure-builds/file-based-configuration/
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # `{host}` is replaced at runtime with the current hostname (without `www.`), so the same build talks to
+  # api.geotranslate.app on geotranslate.app and to api.translate.annaburd.me on translate.annaburd.me
+  VITE_API_BASE_URL = "https://api.{host}/api"
+  # Used on Netlify deploy previews (*.netlify.app)
+  VITE_API_PREVIEW_URL = "https://api.geotranslate.app/api"
+  # Umami analytics (self-hosted on Dokploy). The tracker is not loaded while these are empty.
+  # VITE_UMAMI_URL is the tracker script url, e.g. https://<umami-host>/script.js
+  VITE_UMAMI_URL = "https://stats.annaburd.me/script.js"
+  VITE_UMAMI_WEBSITE_ID = "85f6ab68-fbdb-4f3e-a8a3-dde47c027f3a"
+
 # Reference: https://docs.netlify.com/routing/redirects/
 [[redirects]]
   from = "/*"

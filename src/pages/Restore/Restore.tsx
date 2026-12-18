@@ -1,6 +1,7 @@
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 // import OAuth from "../../auth/OAuth";
 import AnimatedPage from "../../components/animations/AnimatedPage";
+import useWarmUpApi from "../../hooks/useWarmUpApi";
 import { useContext, useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
@@ -8,14 +9,14 @@ import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 
-import Config from "../../../config.json";
+import { API_BASE_URL } from "../../config";
 import AuthContext from "../../auth/AuthContext";
 
 type FormDataType = {
-  email: string | undefined;
-  resetToken: string | undefined;
-  newPassword: string | undefined;
-  confirmPassword: string | undefined;
+  email?: string;
+  resetToken?: string;
+  newPassword?: string;
+  confirmPassword?: string;
 };
 
 const inputValidationSchema = yup
@@ -35,6 +36,9 @@ const inputValidationSchema = yup
   .required();
 
 export default function Restore() {
+  // Wake up the API (free hosting tier sleeps when idle) while the user is typing
+  useWarmUpApi();
+
   // User email and password reset token
   const [emailReset, setEmailReset] = useState("");
   const [tokenReset, setTokenReset] = useState("");
@@ -45,6 +49,8 @@ export default function Restore() {
   // const signin = useSignin();
 
   // const [passwordVisible, setPasswordVisible] = useState(false);
+  // Password visibility toggle is not implemented on this page yet - passwords are always hidden
+  const isPasswordVisible = false;
 
   const {
     register,
@@ -94,7 +100,7 @@ export default function Restore() {
         setIsSubmitting(true);
 
         const response = await fetch(
-          `${Config.API_BASE_URL}/users/confirm-reset`,
+          `${API_BASE_URL}/users/confirm-reset`,
           {
             method: "POST",
             body: JSON.stringify({ email: emailReset, token: tokenReset }),
@@ -110,7 +116,7 @@ export default function Restore() {
 
         setIsSubmitting(false);
         setSubmittionPhase("enter-new-password");
-      } catch (error) {
+      } catch {
         setIsSubmitting(false);
         setErrorSubmitting("Could not reset password. Please try again later.");
       }
@@ -125,7 +131,7 @@ export default function Restore() {
 
       setIsSubmitting(true);
 
-      const response = await fetch(`${Config.API_BASE_URL}/users/reset`, {
+      const response = await fetch(`${API_BASE_URL}/users/reset`, {
         method: "POST",
         // credentials: "include",
         body: JSON.stringify(data),
@@ -168,7 +174,7 @@ export default function Restore() {
       setIsSubmitting(true);
 
       const response = await fetch(
-        `${Config.API_BASE_URL}/users/confirm-reset`,
+        `${API_BASE_URL}/users/confirm-reset`,
         {
           method: "POST",
           body: JSON.stringify({
@@ -420,7 +426,7 @@ export default function Restore() {
                     className="absolute inset-y-0 end-0 grid cursor-pointer place-content-center px-4"
                     // onClick={togglePasswordVisibility}
                   >
-                    {!true && (
+                    {isPasswordVisible && (
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
                         className={`h-4 w-4 ${
@@ -445,7 +451,7 @@ export default function Restore() {
                       </svg>
                     )}
 
-                    {true && (
+                    {!isPasswordVisible && (
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
                         className={`h-4 w-4 ${
@@ -509,7 +515,7 @@ export default function Restore() {
                       className="absolute inset-y-0 end-0 grid cursor-pointer place-content-center px-4"
                       // onClick={togglePasswordVisibility}
                     >
-                      {!true && (
+                      {isPasswordVisible && (
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
                           className={`h-4 w-4 ${
@@ -534,7 +540,7 @@ export default function Restore() {
                         </svg>
                       )}
 
-                      {true && (
+                      {!isPasswordVisible && (
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
                           className={`h-4 w-4 ${
@@ -594,7 +600,7 @@ export default function Restore() {
                       className="absolute inset-y-0 end-0 grid cursor-pointer place-content-center px-4"
                       // onClick={togglePasswordVisibility}
                     >
-                      {!true && (
+                      {isPasswordVisible && (
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
                           className={`h-4 w-4 ${
@@ -621,7 +627,7 @@ export default function Restore() {
                         </svg>
                       )}
 
-                      {true && (
+                      {!isPasswordVisible && (
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
                           className={`h-4 w-4 ${

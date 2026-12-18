@@ -1,4 +1,10 @@
-import { Chart as ChartJS, Tick, Ticks, registerables } from "chart.js";
+import {
+  Chart as ChartJS,
+  Scale,
+  Tick,
+  Ticks,
+  registerables,
+} from "chart.js";
 
 import { Bar } from "react-chartjs-2";
 ChartJS.register(...registerables);
@@ -24,6 +30,7 @@ const options = {
         beginAtZero: true,
         maxTicksLimit: 4,
         callback: function (
+          this: Scale,
           value: number | string,
           index: number,
           ticks: Tick[]

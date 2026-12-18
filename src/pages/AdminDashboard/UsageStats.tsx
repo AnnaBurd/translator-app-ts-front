@@ -9,7 +9,7 @@ const UsageStats: React.FC<UsageStatsProps> = ({
   usageStats,
   selectedUsersStatus,
 }) => {
-  let message = "";
+  let message: string;
   switch (selectedUsersStatus) {
     case "active": {
       const hasActiveUsers = usageStats && usageStats?.activeUsers > 0;

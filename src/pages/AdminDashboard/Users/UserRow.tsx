@@ -3,6 +3,7 @@ import { User } from "../../../@types/user";
 import TokensUsageBtn from "../Controls/TokensUsageBtn";
 import UserAccessBtn from "../Controls/UserAccessBtn";
 import StatusBadge from "./StatusBadge";
+import { getUserPhotoUrl } from "../../../utils/userPhoto";
 
 const variants = {
   open: {
@@ -52,12 +53,7 @@ const UserRow: React.FC<UserRowProps> = ({
           <div className="h-10 w-10 flex-shrink-0">
             <img
               className="h-full w-full rounded-full"
-              src={
-                user.photoUrl ||
-                `https://ui-avatars.com/api/?size=64&font-size=0.4&bold=true&background=deeeff&color=718398&name=${
-                  (user.firstName && user.firstName[0]) || ""
-                }`
-              }
+              src={getUserPhotoUrl(user.photoUrl, user.firstName)}
               alt=""
             />
           </div>

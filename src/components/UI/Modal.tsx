@@ -45,7 +45,7 @@ const Modal: React.FC<ModalProps> = ({
   useDisableBodyScroll(isVisible);
 
   const closeModalHandler = () => {
-    isClosable && onClose && onClose();
+    if (isClosable) onClose?.();
   };
 
   return createPortal(
