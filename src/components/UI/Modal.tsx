@@ -16,7 +16,7 @@ type ModalProps = ModalContentProps & {
 };
 
 const fields =
-  "input:not([type=hidden]):enabled, select:enabled, textarea:enabled, [role=combobox]:not(:disabled)";
+  "input:not([type=hidden], [type=radio]):enabled, input[type=radio]:checked:enabled, select:enabled, textarea:enabled, [role=combobox]:not(:disabled), [data-modal-autofocus]:not(:disabled)";
 
 function ModalContent({
   isClosable = true,

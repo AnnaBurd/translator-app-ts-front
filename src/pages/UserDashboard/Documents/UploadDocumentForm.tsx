@@ -204,6 +204,7 @@ const UploadDocumentForm = ({
 
           <button
             type="button"
+            data-modal-autofocus
             onClick={() => {
               // console.log("button clicked");
               document.getElementById("file-input")?.click();
@@ -232,13 +233,13 @@ const UploadDocumentForm = ({
                   type="radio"
                   value={lang}
                   id={`document-lang-${lang}`}
-                  className="peer hidden [&:checked_+_label_svg]:block"
+                  className="peer sr-only [&:checked_+_label_svg]:block"
                   {...register("lang")}
                 />
 
                 <label
                   htmlFor={`document-lang-${lang}`}
-                  className="flex cursor-pointer items-center justify-center gap-2 rounded-md border border-gray-100 bg-white px-3 py-2 text-slate-800 hover:border-gray-200 disabled:pointer-events-none peer-checked:border-primary peer-checked:bg-primary peer-checked:text-white"
+                  className="flex cursor-pointer items-center justify-center gap-2 rounded-md border border-gray-100 bg-white px-3 py-2 text-slate-800 hover:border-gray-200 disabled:pointer-events-none peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary peer-checked:border-primary peer-checked:bg-primary peer-checked:text-white"
                 >
                   <svg
                     className="hidden h-4 w-4"
@@ -282,14 +283,14 @@ const UploadDocumentForm = ({
                   type="radio"
                   value={lang}
                   id={`translation-lang-${lang}`}
-                  className="peer hidden [&:checked_+_label_svg]:block"
+                  className="peer sr-only [&:checked_+_label_svg]:block"
                   {...register("translationLang")}
                   disabled={watch("lang") === lang}
                 />
 
                 <label
                   htmlFor={`translation-lang-${lang}`}
-                  className=" flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-gray-100 bg-white px-3 py-2 text-slate-800 hover:border-gray-200 peer-checked:border-primary peer-checked:bg-primary peer-checked:text-white"
+                  className=" flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-gray-100 bg-white px-3 py-2 text-slate-800 hover:border-gray-200 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary peer-checked:border-primary peer-checked:bg-primary peer-checked:text-white"
                 >
                   <svg
                     className="hidden h-4 w-4"

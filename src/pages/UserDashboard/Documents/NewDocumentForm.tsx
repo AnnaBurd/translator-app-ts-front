@@ -133,7 +133,7 @@ const NewDocumentForm = ({
             {...register("title")}
             placeholder="Title"
             maxLength={50}
-            className="border-nonebg-transparent peer h-8 w-full p-0 text-indigo-900 placeholder-transparent focus:border-transparent focus:outline-none focus:ring-0 dark:text-white sm:text-sm"
+            className="peer h-8 w-full border-none bg-transparent p-0 text-ink placeholder-transparent sm:text-sm"
           />
 
           <span className="absolute -top-1.5 start-0 text-sm text-gray-700 transition-all  dark:text-gray-200">
@@ -156,13 +156,13 @@ const NewDocumentForm = ({
                   type="radio"
                   value={lang}
                   id={`document-lang-${lang}`}
-                  className="peer hidden [&:checked_+_label_svg]:block"
+                  className="peer sr-only [&:checked_+_label_svg]:block"
                   {...register("lang")}
                 />
 
                 <label
                   htmlFor={`document-lang-${lang}`}
-                  className="flex cursor-pointer items-center justify-center gap-2 rounded-md border border-gray-100 bg-white px-3 py-2 text-slate-800 hover:border-gray-200 disabled:pointer-events-none peer-checked:border-primary peer-checked:bg-primary peer-checked:text-white"
+                  className="flex cursor-pointer items-center justify-center gap-2 rounded-md border border-gray-100 bg-white px-3 py-2 text-slate-800 hover:border-gray-200 disabled:pointer-events-none peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary peer-checked:border-primary peer-checked:bg-primary peer-checked:text-white"
                 >
                   <svg
                     className="hidden h-4 w-4"
@@ -206,14 +206,14 @@ const NewDocumentForm = ({
                   type="radio"
                   value={lang}
                   id={`translation-lang-${lang}`}
-                  className="peer hidden [&:checked_+_label_svg]:block"
+                  className="peer sr-only [&:checked_+_label_svg]:block"
                   {...register("translationLang")}
                   disabled={watch("lang") === lang}
                 />
 
                 <label
                   htmlFor={`translation-lang-${lang}`}
-                  className=" flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-gray-100 bg-white px-3 py-2 text-slate-800 hover:border-gray-200 peer-checked:border-primary peer-checked:bg-primary peer-checked:text-white"
+                  className=" flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-gray-100 bg-white px-3 py-2 text-slate-800 hover:border-gray-200 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary peer-checked:border-primary peer-checked:bg-primary peer-checked:text-white"
                 >
                   <svg
                     className="hidden h-4 w-4"
