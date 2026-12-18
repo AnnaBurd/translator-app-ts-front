@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Modal from "../../../components/UI/Modal";
+import Select from "../../../components/UI/Select";
 import Button from "../../../components/UI/Button";
 import DotLoader from "../../../components/Loaders/DotLoader";
 import useFetchPrivate, { ApiError } from "../../../hooks/useFetchPrivate";
@@ -216,46 +217,25 @@ const ModelSettingsModal: React.FC<ModelSettingsModalProps> = ({
         {!isLoading && settings && (
           <form onSubmit={saveHandler} className="flex flex-col gap-4">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <label className="block text-sm font-medium text-slate-700">
-                Provider
-                <select
-                  className={selectClassName}
-                  value={provider}
-                  disabled={isSaving}
-                  onChange={(e) => changeProviderHandler(e.target.value)}
-                >
-                  {providerOptions.length === 0 && (
-                    <option value="">No providers configured</option>
-                  )}
-                  {providerOptions.map((p) => (
-                    <option key={p.id} value={p.id}>
-                      {p.label}
-                    </option>
-                  ))}
-                </select>
-              </label>
-
-              <label className="block text-sm font-medium text-slate-700">
-                Model
-                <select
-                  className={selectClassName}
-                  value={model}
-                  disabled={isSaving || modelOptions.length === 0}
-                  onChange={(e) => {
-                    setModel(e.target.value);
-                    setInfoMessage("");
-                  }}
-                >
-                  {modelOptions.length === 0 && (
-                    <option value="">No models available</option>
-                  )}
-                  {modelOptions.map((m) => (
-                    <option key={m} value={m}>
-                      {m}
-                    </option>
-                  ))}
-                </select>
-              </label>
+              <Select
+                label="Provider"
+                value={provider}
+                options={providerOptions.map(({ id, label }) => ({ value: id, label }))}
+                onChange={changeProviderHandler}
+                disabled={isSaving}
+                placeholder="No providers configured"
+              />
+              <Select
+                label="Model"
+                value={model}
+                options={modelOptions.map((name) => ({ value: name, label: name }))}
+                onChange={(value) => {
+                  setModel(value);
+                  setInfoMessage("");
+                }}
+                disabled={isSaving}
+                placeholder="No models available"
+              />
             </div>
 
             <div className="rounded-lg border border-slate-200 p-3">
