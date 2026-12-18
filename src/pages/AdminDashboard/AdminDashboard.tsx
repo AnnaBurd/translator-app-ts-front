@@ -16,6 +16,8 @@ import useUsersPages from "./Pagination/useUsersPages";
 import UnblockUserModal from "./Modals/UnblockUser";
 import BlockUserModal from "./Modals/BlockUser";
 import IncreaseTokensLimitModal from "./Modals/IncreaseTokensLimit";
+import ModelSettingsModal from "./Modals/ModelSettings";
+import ModelSettingsBtn from "./Controls/ModelSettingsBtn";
 import { Navigate } from "react-router-dom";
 
 const USERS_PER_PAGE = 6;
@@ -146,6 +148,9 @@ export default function AdminDashboard() {
   const [userToUnblockAccess, setUserToUnblockAccess] = useState("");
   const [userToSetTokensLimit, setUserToSetTokensLimit] = useState("");
 
+  // Translation model / app-wide token budget settings
+  const [isModelSettingsVisible, setIsModelSettingsVisible] = useState(false);
+
   // Handle navigation to the user dashboard
   const navigateToUserDashboardTab = () => {
     window.open(`/dashboard`, "_blank", "noreferrer");
@@ -223,6 +228,8 @@ export default function AdminDashboard() {
                   }
             }
           >
+            <ModelSettingsBtn onClick={() => setIsModelSettingsVisible(true)} />
+
             <NavigationBtn onClick={navigateToUserDashboardTab}>
               {screenSize === "large"
                 ? "Open User Dashboard"
@@ -312,9 +319,9 @@ export default function AdminDashboard() {
           usageStats.blockedUsers++;
 
           if (user.tokensUsedMonth && user.tokensUsedMonth > 0) {
-            usageStats?.activeUsers && usageStats.activeUsers--;
+            if (usageStats.activeUsers) usageStats.activeUsers--;
           } else {
-            usageStats?.inactiveUsers && usageStats.inactiveUsers--;
+            if (usageStats.inactiveUsers) usageStats.inactiveUsers--;
           }
 
           setUserToBlockAccess("");
@@ -331,7 +338,7 @@ export default function AdminDashboard() {
           if (!user || !usageStats) throw new Error("User not found");
 
           user.isBlocked = false;
-          usageStats?.blockedUsers && usageStats.blockedUsers--;
+          if (usageStats.blockedUsers) usageStats.blockedUsers--;
 
           if (user.tokensUsedMonth && user.tokensUsedMonth > 0) {
             usageStats.activeUsers++;
@@ -354,6 +361,11 @@ export default function AdminDashboard() {
 
           setUserToSetTokensLimit("");
         }}
+      />
+
+      <ModelSettingsModal
+        isVisible={isModelSettingsVisible}
+        onClose={() => setIsModelSettingsVisible(false)}
       />
     </AnimatedPage>
   );
