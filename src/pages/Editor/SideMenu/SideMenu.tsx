@@ -6,8 +6,8 @@ import DownloadTranslation from "./Buttons/DownloadTranslation";
 import AccountSettings from "./Buttons/AccountSettings";
 import EditorSettings from "./Buttons/EditorSettings";
 
-import NewDocumentModal from "../Modals/NewDocument";
-import UploadDocumentModal from "../Modals/UploadDocument";
+import NewDocumentForm from "../../UserDashboard/Documents/NewDocumentForm";
+import UploadDocumentForm from "../../UserDashboard/Documents/UploadDocumentForm";
 import useDocxManager from "../DocxManager/useDocxManager";
 import AccountSettingsPanel from "./Panels/AccountSettings/AccountSettings";
 import EditorSettingsPanel from "./Panels/EditorSettings/EditorSettings";
@@ -190,38 +190,14 @@ const SideMenu: React.FC<SideMenuProps> = ({
           </motion.div>
         )}
       </AnimatePresence>
-      <AnimatePresence>
-        {isNewDocumentModalOpen && (
-          <motion.div
-            initial={{ opacity: 1 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 1, transition: { duration: 0.2 } }}
-          >
-            <NewDocumentModal
-              key="new-document-modal"
-              onModalClose={() => {
-                setIsNewDocumentModalOpen(false);
-              }}
-            />
-          </motion.div>
-        )}
-      </AnimatePresence>
-      <AnimatePresence>
-        {isUploadDocumentModalOpen && (
-          <motion.div
-            initial={{ opacity: 1 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 1, transition: { duration: 0.2 } }}
-          >
-            <UploadDocumentModal
-              key="Upload-document-modal"
-              onModalClose={() => {
-                setIsUploadDocumentModalOpen(false);
-              }}
-            />
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <NewDocumentForm
+        visible={isNewDocumentModalOpen}
+        onClose={() => setIsNewDocumentModalOpen(false)}
+      />
+      <UploadDocumentForm
+        visible={isUploadDocumentModalOpen}
+        onClose={() => setIsUploadDocumentModalOpen(false)}
+      />
     </>
   );
 };

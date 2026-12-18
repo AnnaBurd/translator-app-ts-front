@@ -15,7 +15,7 @@ const PasswordManagement: React.FC<PasswordManagementProps> = ({
 }) => {
   return (
     <div className="grid grid-cols-6 gap-2.5 md:gap-4">
-      <p className="col-span-6 mb-1 mt-2 text-xs font-normal tracking-tight text-slate-400 lg:text-sm">
+      <p className="col-span-6 mb-1 mt-2 text-xs font-normal tracking-tight text-slate-500 lg:text-sm">
         Change account password, for identity confirmation enter current
         password first.
       </p>

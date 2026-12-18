@@ -5,6 +5,7 @@ import { AnimatePresence } from "framer-motion";
 
 const Signin = lazy(() => import("./pages/Signin/Signin"));
 const Signup = lazy(() => import("./pages/Signup/Signup"));
+const Terms = lazy(() => import("./pages/Terms/Terms"));
 const Restore = lazy(() => import("./pages/Restore/Restore"));
 const AdminDashboard = lazy(
   () => import("./pages/AdminDashboard/AdminDashboard")
@@ -35,6 +36,7 @@ export default function App() {
               <Route index element={<Navigate to="/dashboard" />} />
               <Route path="/signin" element={<Signin />} />
               <Route path="/signup" element={<Signup />} />
+              <Route path="/terms" element={<Terms />} />
               <Route path="/restore" element={<Restore />} />
               <Route element={<RequireAuth />}>
                 <Route path="/dashboard" element={<UserDashboard />} />

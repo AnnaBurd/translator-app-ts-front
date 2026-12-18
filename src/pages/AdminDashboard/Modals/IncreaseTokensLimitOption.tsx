@@ -24,12 +24,12 @@ const IncreaseTokensLimitOption: React.FC<IncreaseTokensLimitModalProps> = ({
         value={option}
         id={option}
         {...register("planOption")}
-        className="peer hidden [&:checked_+_label_svg]:block"
+        className="peer sr-only [&:checked_+_label_svg]:block"
       />
 
       <label
         htmlFor={option}
-        className={`flex cursor-pointer items-center justify-between rounded-lg border border-slate-100 bg-white px-4 py-3 text-${size} font-medium shadow-sm hover:border-slate-200 peer-checked:border-indigo-400 peer-checked:ring-1 peer-checked:ring-indigo-400`}
+        className={`flex cursor-pointer items-center justify-between rounded-lg border border-slate-100 bg-white px-4 py-3 text-${size} font-medium shadow-sm hover:border-slate-200 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary peer-checked:border-primary peer-checked:ring-1 peer-checked:ring-indigo-400`}
       >
         <div className="flex items-center gap-2">
           <svg

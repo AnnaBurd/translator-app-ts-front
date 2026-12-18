@@ -1,4 +1,4 @@
-import { MouseEventHandler, useState } from "react";
+import { useId, useState } from "react";
 
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -7,6 +7,7 @@ import * as yup from "yup";
 import { useNavigate } from "react-router-dom";
 import useFetchPrivate from "../../../hooks/useFetchPrivate";
 import { AnimatePresence, motion } from "framer-motion";
+import Modal from "../../../components/UI/Modal";
 import DotLoader from "../../../components/Loaders/DotLoader";
 
 enum LanguageOptions {
@@ -58,12 +59,13 @@ const inputValidationSchema = yup
 const NewDocumentForm = ({
   visible,
   onClose,
-  fullScreen = false,
+  onExitComplete,
 }: {
   visible: boolean;
-  onClose: MouseEventHandler<HTMLElement>;
-  fullScreen?: boolean;
+  onClose: () => void;
+  onExitComplete?: () => void;
 }) => {
+  const titleId = useId();
   const { register, handleSubmit, watch, reset } = useForm<FormData>({
     defaultValues: {
       title: "",
@@ -80,15 +82,6 @@ const NewDocumentForm = ({
 
   const navigate = useNavigate();
 
-  const closeFormHandler = (event: React.MouseEvent<HTMLElement>) => {
-    onClose(event);
-
-    setTimeout(() => {
-      reset();
-      setError(null);
-      setIsLoading(false);
-    }, 150);
-  };
 
   const onSubmit = async (data: FormData) => {
     // console.log("Submitting form", data);
@@ -115,237 +108,167 @@ const NewDocumentForm = ({
   };
 
   return (
-    <AnimatePresence>
-      {visible ? (
-        <>
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 0.2 }}
-            exit={{ opacity: 0 }}
-            className="fixed left-0 top-0 z-50 h-screen w-screen bg-slate-400 opacity-20"
-            onClick={closeFormHandler}
-          ></motion.div>
+    <Modal
+      isVisible={visible}
+      isClosable={!isLoading}
+      onClose={onClose}
+      onExitComplete={() => {
+        reset();
+        setError(null);
+        setIsLoading(false);
+        onExitComplete?.();
+      }}
+      panelClassName="sm:max-w-2xl"
+      titleElement={<h2 className="text-lg font-semibold">New document settings</h2>}
+    >
+    <form onSubmit={handleSubmit(onSubmit)} className="relative grid gap-5">
+      {isLoading && (
+        <div className="absolute left-0 top-0 z-30 h-full w-full"></div>
+      )}
+      <div className="grid gap-1">
+        <label htmlFor={titleId} className="text-sm font-medium text-ink">
+          Title
+        </label>
+        <input
+          id={titleId}
+          {...register("title")}
+          maxLength={50}
+          className="field-control h-10 w-full px-3 text-sm"
+        />
+      </div>
 
-          <motion.div
-            initial={{
-              opacity: 0,
-              translateY: "-40%",
-              translateX: "-10%",
-              scale: 0.3,
-            }}
-            animate={{
-              opacity: 1,
-              translateY: 0,
-              translateX: 0,
-              scale: 1,
-              transition: { duration: 0.3, ease: "easeOut" },
-            }}
-            exit={{
-              opacity: 0,
-              translateY: "-20%",
-              translateX: "-10%",
-              scale: 0.7,
-              transition: { duration: 0.15, ease: "easeIn" },
-            }}
-            className={` z-50 h-min w-full select-none content-center justify-center rounded-2xl border border-blue-100 bg-white p-3 shadow-lg sm:p-4 lg:w-3/4 lg:p-6 xl:w-2/4 ${
-              fullScreen ? "" : "absolute left-0 top-0"
-            }`}
-            role="alert"
-          >
-            <div className="mb-6 flex items-center justify-between">
-              <p className="pointer-events-none text-lg font-medium text-slate-800">
-                New document settings
-              </p>
-              <button
-                type="button"
-                className="inline-flex items-center justify-center rounded-xl bg-white p-2 text-slate-500 hover:bg-slate-50  hover:text-slate-800 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-slate-400"
-                onClick={closeFormHandler}
-              >
-                <span className="sr-only">Close new document form</span>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <fieldset className="min-w-0">
+          <legend className="text-sm font-medium text-ink">
+            Document Language
+          </legend>
 
-                <svg
-                  className="h-5 w-5"
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  aria-hidden="true"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M6 18L18 6M6 6l12 12"
-                  />
-                </svg>
-              </button>
-            </div>
-            <form onSubmit={handleSubmit(onSubmit)} className="relative">
-              {isLoading && (
-                <div className="absolute left-0 top-0 z-30 h-full w-full"></div>
-              )}
-              <div className="mb-6">
+          <div className="mt-1 flex flex-wrap gap-2">
+            {Object.values(LanguageOptions).map((lang) => (
+              <div key={`document-lang-${lang}`}>
+                <input
+                  type="radio"
+                  value={lang}
+                  id={`document-lang-${lang}`}
+                  className="peer sr-only [&:checked_+_label_svg]:block"
+                  {...register("lang")}
+                />
+
                 <label
-                  htmlFor="title"
-                  className="relative block overflow-visible border-b border-gray-200 bg-transparent pt-3 focus-within:border-slate-600 dark:border-gray-700"
+                  htmlFor={`document-lang-${lang}`}
+                  className="flex h-10 min-w-14 cursor-pointer items-center justify-center gap-1.5 rounded-md border border-field bg-surface px-2 text-ink hover:bg-slate-50 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary peer-checked:border-primary peer-checked:bg-primary peer-checked:text-white"
                 >
-                  <input
-                    {...register("title")}
-                    placeholder="Title"
-                    maxLength={50}
-                    className="border-nonebg-transparent peer h-8 w-full p-0 text-indigo-900 placeholder-transparent focus:border-transparent focus:outline-none focus:ring-0 dark:text-white sm:text-sm"
-                  />
+                  <svg
+                    className="hidden h-4 w-4"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                  >
+                    <path
+                      fillRule="evenodd"
+                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                      clipRule="evenodd"
+                    />
+                  </svg>
 
-                  <span className="absolute -top-1.5 start-0 text-sm text-gray-700 transition-all  dark:text-gray-200">
-                    Title
+                  <span className="text-sm font-medium">
+                    {lang[0].toUpperCase() + lang.slice(1)}
                   </span>
                 </label>
               </div>
+            ))}
+          </div>
+        </fieldset>
 
-              <div className="md:flex md:justify-between">
-                <fieldset className="mb-12  md:mb-10">
-                  <legend className="sr-only">Document Language</legend>
-                  <span className="text-sm text-gray-700 dark:text-gray-200">
-                    Document Language
+        <fieldset className="min-w-0">
+          <legend className="text-sm font-medium text-ink">
+            Translation Language
+          </legend>
+
+          <div className="mt-1 flex flex-wrap gap-2">
+            {Object.values(LanguageOptions).map((lang) => (
+              <div key={`translation-lang-${lang}`}>
+                <input
+                  type="radio"
+                  value={lang}
+                  id={`translation-lang-${lang}`}
+                  className="peer sr-only [&:checked_+_label_svg]:block"
+                  {...register("translationLang")}
+                  disabled={watch("lang") === lang}
+                />
+
+                <label
+                  htmlFor={`translation-lang-${lang}`}
+                  className="flex h-10 min-w-14 cursor-pointer items-center justify-center gap-1.5 rounded-md border border-field bg-surface px-2 text-ink hover:bg-slate-50 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary peer-checked:border-primary peer-checked:bg-primary peer-checked:text-white peer-disabled:cursor-not-allowed peer-disabled:border-line peer-disabled:bg-slate-100 peer-disabled:text-muted"
+                >
+                  <svg
+                    className="hidden h-4 w-4"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                  >
+                    <path
+                      fillRule="evenodd"
+                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                      clipRule="evenodd"
+                    />
+                  </svg>
+
+                  <span className="text-sm font-medium">
+                    {lang[0].toUpperCase() + lang.slice(1)}
                   </span>
-
-                  <div className="mt-1 flex flex-wrap gap-2">
-                    {Object.values(LanguageOptions).map((lang) => (
-                      <div key={`document-lang-${lang}`}>
-                        <input
-                          type="radio"
-                          value={lang}
-                          id={`document-lang-${lang}`}
-                          className="peer hidden [&:checked_+_label_svg]:block"
-                          {...register("lang")}
-                        />
-
-                        <label
-                          htmlFor={`document-lang-${lang}`}
-                          className="flex cursor-pointer items-center justify-center gap-2 rounded-md border border-gray-100 bg-white px-3 py-2 text-slate-800 hover:border-gray-200 disabled:pointer-events-none peer-checked:border-indigo-400 peer-checked:bg-indigo-400 peer-checked:text-white"
-                        >
-                          <svg
-                            className="hidden h-4 w-4"
-                            xmlns="http://www.w3.org/2000/svg"
-                            viewBox="0 0 20 20"
-                            fill="currentColor"
-                          >
-                            <path
-                              fillRule="evenodd"
-                              d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                              clipRule="evenodd"
-                            />
-                          </svg>
-
-                          <p className="text-xs font-medium">
-                            {lang[0].toUpperCase() + lang.slice(1)}
-                          </p>
-                        </label>
-                      </div>
-                    ))}
-                  </div>
-                </fieldset>
-
-                <fieldset className="relative mb-10 ">
-                  <legend className="sr-only">Translation Language</legend>
-                  <span className="text-sm text-gray-700 dark:text-gray-200">
-                    Translation Language
-                  </span>
-
-                  <div className="mt-1 flex flex-wrap gap-2">
-                    {Object.values(LanguageOptions).map((lang) => (
-                      <div
-                        key={`translation-lang-${lang}`}
-                        className={
-                          watch("lang") === lang
-                            ? "pointer-events-none opacity-50"
-                            : ""
-                        }
-                      >
-                        <input
-                          type="radio"
-                          value={lang}
-                          id={`translation-lang-${lang}`}
-                          className="peer hidden [&:checked_+_label_svg]:block"
-                          {...register("translationLang")}
-                          disabled={watch("lang") === lang}
-                        />
-
-                        <label
-                          htmlFor={`translation-lang-${lang}`}
-                          className=" flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-gray-100 bg-white px-3 py-2 text-slate-800 hover:border-gray-200 peer-checked:border-indigo-400 peer-checked:bg-indigo-400 peer-checked:text-white"
-                        >
-                          <svg
-                            className="hidden h-4 w-4"
-                            xmlns="http://www.w3.org/2000/svg"
-                            viewBox="0 0 20 20"
-                            fill="currentColor"
-                          >
-                            <path
-                              fillRule="evenodd"
-                              d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                              clipRule="evenodd"
-                            />
-                          </svg>
-
-                          <p className="text-xs font-medium">
-                            {lang[0].toUpperCase() + lang.slice(1)}
-                          </p>
-                        </label>
-                      </div>
-                    ))}
-                  </div>
-                </fieldset>
+                </label>
               </div>
-              <button
-                type="submit"
-                disabled={watch("lang") === watch("translationLang")}
-                className=" inline-block w-full shrink-0 rounded-lg border border-indigo-400 bg-indigo-400 px-12 py-2.5 text-xs font-medium text-white transition focus:outline-none focus:ring  disabled:pointer-events-none disabled:border-indigo-200 disabled:bg-indigo-200"
-              >
-                <AnimatePresence mode="wait">
-                  {isLoading && (
-                    <motion.span
-                      key="btn-loading"
-                      initial={{ opacity: 0 }}
-                      animate={{
-                        opacity: 1,
-                        transition: { duration: 4 },
-                      }}
-                    >
-                      Creating new document
-                      <DotLoader />
-                    </motion.span>
-                  )}
-                  {!isLoading && error && (
-                    <motion.span
-                      key="btn-error"
-                      initial={{ opacity: 0 }}
-                      animate={{
-                        opacity: 1,
-                        transition: { duration: 4 },
-                      }}
-                    >
-                      {
-                        "Ups! Could not create document, please check connection and try again later."
-                      }
-                    </motion.span>
-                  )}
-                  {!isLoading && !error && (
-                    <motion.span
-                      key="btn-create"
-                      initial={{ opacity: 1 }}
-                      exit={{ opacity: 0, transition: { duration: 0.5 } }}
-                    >
-                      Create
-                    </motion.span>
-                  )}
-                </AnimatePresence>
-              </button>
-            </form>
-          </motion.div>
-        </>
-      ) : null}
-    </AnimatePresence>
+            ))}
+          </div>
+        </fieldset>
+      </div>
+      <button
+        type="submit"
+        disabled={isLoading || watch("lang") === watch("translationLang")}
+        className="button-primary inline-block w-full shrink-0 rounded-md border px-6 py-3 text-sm"
+      >
+        <AnimatePresence mode="wait">
+          {isLoading && (
+            <motion.span
+              key="btn-loading"
+              initial={{ opacity: 0 }}
+              animate={{
+                opacity: 1,
+                transition: { duration: 4 },
+              }}
+            >
+              Creating new document
+              <DotLoader />
+            </motion.span>
+          )}
+          {!isLoading && error && (
+            <motion.span
+              key="btn-error"
+              initial={{ opacity: 0 }}
+              animate={{
+                opacity: 1,
+                transition: { duration: 4 },
+              }}
+            >
+              {
+                "Ups! Could not create document, please check connection and try again later."
+              }
+            </motion.span>
+          )}
+          {!isLoading && !error && (
+            <motion.span
+              key="btn-create"
+              initial={{ opacity: 1 }}
+              exit={{ opacity: 0, transition: { duration: 0.5 } }}
+            >
+              Create
+            </motion.span>
+          )}
+        </AnimatePresence>
+      </button>
+    </form>
+    </Modal>
   );
 };
 

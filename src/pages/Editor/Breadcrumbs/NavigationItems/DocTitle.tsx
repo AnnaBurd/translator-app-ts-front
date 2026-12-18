@@ -9,7 +9,7 @@
 //         className="flex cursor-pointer items-center transition hover:text-gray-700 dark:hover:text-gray-200 "
 //       >
 //         {docTitle}
-//         <span className="self-start pl-1 pr-1 text-xs font-medium text-slate-400">
+//         <span className="self-start pl-1 pr-1 text-xs font-medium text-slate-500">
 //           ({lang}-{translationLang})
 //         </span>
 

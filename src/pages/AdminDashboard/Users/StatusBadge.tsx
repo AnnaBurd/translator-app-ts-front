@@ -58,13 +58,13 @@ const StatusBadge: React.FC<StatusBadgeProps> = ({ status }) => {
   let statusText = "Inactive";
 
   if (status === "active") {
-    colorStyle = "bg-emerald-100 text-emerald-700";
+    colorStyle = "bg-success-soft text-success";
     statusSvg = activeSvg;
     statusText = "Active";
   }
 
   if (status === "blocked") {
-    colorStyle = "bg-red-100 text-red-700";
+    colorStyle = "bg-danger-soft text-danger";
     statusSvg = blockedSvg;
     statusText = "Blocked";
   }

@@ -11,7 +11,7 @@ const ServerWakeUpHint: React.FC<ServerWakeUpHintProps> = ({ isVisible }) => {
       {isVisible && (
         <motion.p
           role="status"
-          className="relative z-40 mb-2 text-center text-xs text-slate-500"
+          className="relative z-40 mb-2 text-center text-xs text-warning"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
