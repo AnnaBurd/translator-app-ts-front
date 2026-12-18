@@ -74,20 +74,17 @@ const IncreaseTokensLimitModal: React.FC<IncreaseTokensLimitModalProps> = ({
     }
   };
 
-  const closeModalHandler = () => {
-    onClose();
-
-    setTimeout(() => {
-      reset();
-      setErrorAddingTokens("");
-    }, 150);
+  const resetAfterClose = () => {
+    reset();
+    setErrorAddingTokens("");
   };
 
   return (
     <Modal
       isVisible={email.length > 0}
       isClosable={!isFetching}
-      onClose={closeModalHandler}
+      onClose={onClose}
+      onExitComplete={resetAfterClose}
       titleElement={
         <h3 className="text-md pointer-events-none font-medium text-slate-800">
           Tokens usage limits

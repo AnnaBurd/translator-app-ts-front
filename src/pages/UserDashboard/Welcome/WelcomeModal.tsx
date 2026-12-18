@@ -1,28 +1,9 @@
-import { AnimatePresence, Variants, motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { useContext, useState } from "react";
 import AuthContext from "../../../auth/AuthContext";
 import Modal from "../../../components/UI/Modal";
 
 type WelcomeModalProps = Record<string, never>;
-
-const animationVariants: Variants = {
-  initial: {
-    opacity: 0,
-    scale: 0.3,
-  },
-  animate: {
-    opacity: 1,
-    translateY: 0,
-    translateX: 0,
-    scale: 1,
-    transition: { duration: 0.5, ease: "easeOut" },
-  },
-  exit: {
-    opacity: 0,
-    scale: 0.7,
-    transition: { duration: 0.15, ease: "easeIn" },
-  },
-};
 
 const WelcomeModal: React.FC<WelcomeModalProps> = () => {
   const { user: signedInUser, updateUserDetails } = useContext(AuthContext);
@@ -48,7 +29,6 @@ const WelcomeModal: React.FC<WelcomeModalProps> = () => {
       isVisible={isVisible}
       isClosable={null}
       onClose={closeModalHandler}
-      animationVariants={animationVariants}
       titleElement={
         <h3 className="text-md pointer-events-none font-medium text-slate-800">
           Welcome to the Translator App! 🥳

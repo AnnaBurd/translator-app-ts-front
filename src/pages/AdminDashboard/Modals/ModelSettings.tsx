@@ -175,14 +175,10 @@ const ModelSettingsModal: React.FC<ModelSettingsModalProps> = ({
     }
   };
 
-  const closeModalHandler = () => {
-    onClose();
-
-    setTimeout(() => {
-      setError("");
-      setInfoMessage("");
-      if (settings) applySettings(settings);
-    }, 150);
+  const resetAfterClose = () => {
+    setError("");
+    setInfoMessage("");
+    if (settings) applySettings(settings);
   };
 
   const budgetLimit = settings?.monthlyTokenBudget || 0;
@@ -195,7 +191,8 @@ const ModelSettingsModal: React.FC<ModelSettingsModalProps> = ({
     <Modal
       isVisible={isVisible}
       isClosable={!isSaving}
-      onClose={closeModalHandler}
+      onClose={onClose}
+      onExitComplete={resetAfterClose}
       titleElement={
         <h3 className="text-md pointer-events-none font-medium text-slate-800">
           Translation model
