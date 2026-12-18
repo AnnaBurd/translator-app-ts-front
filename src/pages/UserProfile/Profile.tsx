@@ -221,7 +221,7 @@ const Profile = () => {
     );
 
   return (
-    <div className="flex w-screen items-center justify-center px-4 py-6 lg:h-screen">
+    <div className="flex w-full items-center justify-center px-4 py-6 lg:h-screen">
       <motion.form
         className="w-full max-w-5xl rounded-2xl border border-b-0 border-line bg-surface shadow-lg"
         onSubmit={handleSubmit(onSubmit)}

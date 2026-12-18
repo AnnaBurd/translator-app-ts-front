@@ -247,7 +247,7 @@ export default function Restore() {
       <div className="mx-auto max-w-screen-xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-lg">
           <motion.h1
-            className="text-center text-2xl font-bold text-[var(--color-primary)] sm:text-3xl"
+            className="text-center text-2xl font-bold text-primary sm:text-3xl"
             exit={
               isSubmitting
                 ? {

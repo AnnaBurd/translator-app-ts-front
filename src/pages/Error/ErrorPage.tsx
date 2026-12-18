@@ -43,7 +43,7 @@ const ErrorPage = () => {
     <AnimatedPage>
       <div className="grid h-screen place-content-center px-4">
         <div className="text-center">
-          <h1 className="text-7xl font-black text-indigo-200 md:text-9xl">
+          <h1 className="text-7xl font-black text-primary md:text-9xl">
             {errorStatus}
           </h1>
 
