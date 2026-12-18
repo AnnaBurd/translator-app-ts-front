@@ -1,5 +1,5 @@
 import { useContext, useEffect, useState } from "react";
-import Config from "../../config.json";
+import { API_BASE_URL } from "../config";
 import AuthContext from "./AuthContext";
 
 /**
@@ -23,7 +23,7 @@ const useSilentSignin = () => {
     const controller = new AbortController();
     const tryToSignin = async () => {
       try {
-        const response = await fetch(`${Config.API_BASE_URL}/refresh/signin`, {
+        const response = await fetch(`${API_BASE_URL}/refresh/signin`, {
           method: "GET",
           credentials: "include",
           headers: {

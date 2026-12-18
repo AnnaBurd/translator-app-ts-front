@@ -1,7 +1,7 @@
 import { useContext } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { User } from "../@types/user";
-import Config from "../../config.json";
+import { API_BASE_URL } from "../config";
 import AuthContext from "./AuthContext";
 
 // TODO: email notification on a new user signup
@@ -19,7 +19,7 @@ const useSignup = () => {
   const from = location.state?.from?.pathname || "/";
 
   const signup = async (user: User) => {
-    const response = await fetch(`${Config.API_BASE_URL}/users/signup`, {
+    const response = await fetch(`${API_BASE_URL}/users/signup`, {
       method: "POST",
       credentials: "include",
       body: JSON.stringify(user),

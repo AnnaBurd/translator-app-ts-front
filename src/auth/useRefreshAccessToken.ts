@@ -1,6 +1,6 @@
 import { useContext, useCallback } from "react";
 import AuthContext from "./AuthContext";
-import Config from "../../config.json";
+import { API_BASE_URL } from "../config";
 
 /**
  * Update value of expired access jwt token (requires refresh jwt token to be stored as http-only browser cookie).
@@ -12,7 +12,7 @@ const useRefreshAccessToken = () => {
 
   const refreshAccessToken = useCallback(async () => {
     try {
-      const response = await fetch(`${Config.API_BASE_URL}/refresh`, {
+      const response = await fetch(`${API_BASE_URL}/refresh`, {
         method: "GET",
         credentials: "include",
         headers: {
@@ -41,7 +41,8 @@ const useRefreshAccessToken = () => {
 
         // Inform refreshToken caller about error
         throw new Error(
-          "refreshAccessToken: Fail to refresh expired access token"
+          "refreshAccessToken: Fail to refresh expired access token",
+          { cause: error }
         );
       }
     }

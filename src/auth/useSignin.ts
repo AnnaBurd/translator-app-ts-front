@@ -1,7 +1,7 @@
 import { useContext } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { User } from "../@types/user";
-import Config from "../../config.json";
+import { API_BASE_URL } from "../config";
 import AuthContext from "./AuthContext";
 
 /**
@@ -17,7 +17,7 @@ const useSignin = () => {
   const from = location.state?.from?.pathname || "/";
 
   const signin = async (user: User) => {
-    const response = await fetch(`${Config.API_BASE_URL}/users/signin`, {
+    const response = await fetch(`${API_BASE_URL}/users/signin`, {
       method: "POST",
       credentials: "include",
       body: JSON.stringify(user),

@@ -1,5 +1,5 @@
 import { useCallback, useContext } from "react";
-import Config from "../../config.json";
+import { API_BASE_URL } from "../config";
 import AuthContext from "../auth/AuthContext";
 import useRefreshAccessToken from "../auth/useRefreshAccessToken";
 
@@ -42,7 +42,7 @@ const useFetchPrivate = () => {
       // const reqHeaders = new Headers(options.headers);
       // options.headers = reqHeaders;
 
-      let requestUrl = `${Config.API_BASE_URL}/${url}`;
+      let requestUrl = `${API_BASE_URL}/${url}`;
       if (page && limit)
         requestUrl = `${requestUrl}?page=${page}&limit=${limit}`;
 
