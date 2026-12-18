@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -65,6 +65,7 @@ const NewDocumentForm = ({
   onClose: () => void;
   onExitComplete?: () => void;
 }) => {
+  const titleId = useId();
   const { register, handleSubmit, watch, reset } = useForm<FormData>({
     defaultValues: {
       title: "",
@@ -120,34 +121,27 @@ const NewDocumentForm = ({
       panelClassName="sm:max-w-2xl"
       titleElement={<h2 className="text-lg font-semibold">New document settings</h2>}
     >
-    <form onSubmit={handleSubmit(onSubmit)} className="relative">
+    <form onSubmit={handleSubmit(onSubmit)} className="relative grid gap-5">
       {isLoading && (
         <div className="absolute left-0 top-0 z-30 h-full w-full"></div>
       )}
-      <div className="mb-6">
-        <label
-          htmlFor="title"
-          className="relative block overflow-visible border-b border-gray-200 bg-transparent pt-3 focus-within:border-slate-600 dark:border-gray-700"
-        >
-          <input
-            {...register("title")}
-            placeholder="Title"
-            maxLength={50}
-            className="peer h-8 w-full border-none bg-transparent p-0 text-ink placeholder-transparent sm:text-sm"
-          />
-
-          <span className="absolute -top-1.5 start-0 text-sm text-gray-700 transition-all  dark:text-gray-200">
-            Title
-          </span>
+      <div className="grid gap-1">
+        <label htmlFor={titleId} className="text-sm font-medium text-ink">
+          Title
         </label>
+        <input
+          id={titleId}
+          {...register("title")}
+          maxLength={50}
+          className="field-control h-10 w-full px-3 text-sm"
+        />
       </div>
 
-      <div className="md:flex md:justify-between">
-        <fieldset className="mb-12  md:mb-10">
-          <legend className="sr-only">Document Language</legend>
-          <span className="text-sm text-gray-700 dark:text-gray-200">
+      <div className="grid gap-4 sm:grid-cols-2">
+        <fieldset className="min-w-0">
+          <legend className="text-sm font-medium text-ink">
             Document Language
-          </span>
+          </legend>
 
           <div className="mt-1 flex flex-wrap gap-2">
             {Object.values(LanguageOptions).map((lang) => (
@@ -162,7 +156,7 @@ const NewDocumentForm = ({
 
                 <label
                   htmlFor={`document-lang-${lang}`}
-                  className="flex cursor-pointer items-center justify-center gap-2 rounded-md border border-gray-100 bg-white px-3 py-2 text-slate-800 hover:border-gray-200 disabled:pointer-events-none peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary peer-checked:border-primary peer-checked:bg-primary peer-checked:text-white"
+                  className="flex h-10 min-w-14 cursor-pointer items-center justify-center gap-1.5 rounded-md border border-field bg-surface px-2 text-ink hover:bg-slate-50 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary peer-checked:border-primary peer-checked:bg-primary peer-checked:text-white"
                 >
                   <svg
                     className="hidden h-4 w-4"
@@ -177,31 +171,23 @@ const NewDocumentForm = ({
                     />
                   </svg>
 
-                  <p className="text-xs font-medium">
+                  <span className="text-sm font-medium">
                     {lang[0].toUpperCase() + lang.slice(1)}
-                  </p>
+                  </span>
                 </label>
               </div>
             ))}
           </div>
         </fieldset>
 
-        <fieldset className="relative mb-10 ">
-          <legend className="sr-only">Translation Language</legend>
-          <span className="text-sm text-gray-700 dark:text-gray-200">
+        <fieldset className="min-w-0">
+          <legend className="text-sm font-medium text-ink">
             Translation Language
-          </span>
+          </legend>
 
           <div className="mt-1 flex flex-wrap gap-2">
             {Object.values(LanguageOptions).map((lang) => (
-              <div
-                key={`translation-lang-${lang}`}
-                className={
-                  watch("lang") === lang
-                    ? "pointer-events-none opacity-50"
-                    : ""
-                }
-              >
+              <div key={`translation-lang-${lang}`}>
                 <input
                   type="radio"
                   value={lang}
@@ -213,7 +199,7 @@ const NewDocumentForm = ({
 
                 <label
                   htmlFor={`translation-lang-${lang}`}
-                  className=" flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-gray-100 bg-white px-3 py-2 text-slate-800 hover:border-gray-200 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary peer-checked:border-primary peer-checked:bg-primary peer-checked:text-white"
+                  className="flex h-10 min-w-14 cursor-pointer items-center justify-center gap-1.5 rounded-md border border-field bg-surface px-2 text-ink hover:bg-slate-50 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary peer-checked:border-primary peer-checked:bg-primary peer-checked:text-white peer-disabled:cursor-not-allowed peer-disabled:border-line peer-disabled:bg-slate-100 peer-disabled:text-muted"
                 >
                   <svg
                     className="hidden h-4 w-4"
@@ -228,9 +214,9 @@ const NewDocumentForm = ({
                     />
                   </svg>
 
-                  <p className="text-xs font-medium">
+                  <span className="text-sm font-medium">
                     {lang[0].toUpperCase() + lang.slice(1)}
-                  </p>
+                  </span>
                 </label>
               </div>
             ))}
@@ -239,8 +225,8 @@ const NewDocumentForm = ({
       </div>
       <button
         type="submit"
-        disabled={watch("lang") === watch("translationLang")}
-        className="button-primary inline-block w-full shrink-0 rounded-lg border px-12 py-2.5 text-xs font-medium"
+        disabled={isLoading || watch("lang") === watch("translationLang")}
+        className="button-primary inline-block w-full shrink-0 rounded-md border px-6 py-3 text-sm"
       >
         <AnimatePresence mode="wait">
           {isLoading && (
